@@ -8,7 +8,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 8 | u | n=261,647 [11, 31, 586, 22781, 27957, 33216, 38845, 44765, 47761, 45694] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 8 | u | n=261,647 [11, 31, 586, 22781, 27957, 33216, 38845, 44765, 47761, 45694] |
 | Q2 | by-facet | g bins 1 and 8 within r bin 1 | r | n=166,286 [0, 166286, 0, 0, 0, 0, 0, 0, 0, 0] / n=7 [0, 7, 0, 0, 0, 0, 0, 0, 0, 0] / TV=0.0000 |
 | Q3 | by-facet | r bins 1 and 8 | z | n=261,645 [18996, 204009, 37698, 684, 62, 20, 17, 15, 14, 130] / n=261,647 [4, 7, 9, 37, 81, 1131, 12478, 69384, 116581, 61935] / TV=0.9988 |
 | Q4 | distribution | all galaxies within redshift bin 8 | redshift | n=261,646 [0, 0, 0, 0, 0, 0, 0, 0, 261646, 0] |
@@ -183,7 +183,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within petroRad_r bin 5 | redshift | n=261,644 [16589, 29683, 33009, 39917, 42126, 30562, 27522, 23921, 15705, 2610] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies within petroRad_r bin 5 | redshift | n=261,644 [16589, 29683, 33009, 39917, 42126, 30562, 27522, 23921, 15705, 2610] |
 | Q2 | distribution | all galaxies within r bin 3 | z | n=261,642 [11, 44, 26037, 208458, 24230, 2145, 224, 111, 86, 296] |
 | Q3 | distribution | all galaxies within r bin 8 | u | n=261,647 [11, 31, 586, 22781, 27957, 33216, 38845, 44765, 47761, 45694] |
 | Q4 | by-facet | redshift bins 2 and 7 | g | n=261,632 [17497, 81435, 131122, 20555, 4563, 2648, 1762, 1030, 483, 537] / n=261,643 [17, 27, 40, 1194, 15737, 36377, 47850, 59878, 61538, 38985] / TV=0.9530 |
@@ -383,7 +383,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within petroRad_r bin 5 | i | n=261,644 [11132, 31159, 39500, 50230, 42907, 34895, 28090, 18184, 4809, 738] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies within petroRad_r bin 5 | i | n=261,644 [11132, 31159, 39500, 50230, 42907, 34895, 28090, 18184, 4809, 738] |
 | Q2 | distribution | all galaxies within petroRad_r bin 8 | u | n=261,649 [68162, 61427, 34146, 21859, 14505, 12193, 11484, 11472, 11897, 14504] |
 | Q3 | by-facet | petroRad_r bins 0 and 9 | g | n=261,645 [288, 483, 2522, 10010, 17208, 23053, 28531, 40835, 65390, 73325] / n=261,639 [109224, 26448, 11178, 12222, 14563, 18516, 17949, 16934, 15930, 18675] / TV=0.5571 |
 | Q4 | distribution | all galaxies within petroRad_r bin 6 | g | n=261,643 [21480, 46765, 54514, 50554, 35677, 24001, 15435, 9017, 3398, 802] |
@@ -408,7 +408,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 8 | r | n=261,647 [0, 0, 0, 0, 0, 0, 0, 0, 261647, 0] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 8 | r | n=261,647 [0, 0, 0, 0, 0, 0, 0, 0, 261647, 0] |
 | Q2 | distribution | all galaxies within r bin 4 | petroRad_r | n=261,646 [7408, 17104, 33556, 27684, 37267, 41985, 35982, 26432, 19035, 15193] |
 | Q3 | distribution | all galaxies within redshift bin 6 | petroRad_r | n=261,645 [22102, 44050, 44687, 31793, 32438, 27522, 18924, 11258, 11811, 17060] |
 | Q4 | distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
@@ -433,7 +433,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within petroRad_r bin 6 | g | n=261,643 [21480, 46765, 54514, 50554, 35677, 24001, 15435, 9017, 3398, 802] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies within petroRad_r bin 6 | g | n=261,643 [21480, 46765, 54514, 50554, 35677, 24001, 15435, 9017, 3398, 802] |
 | Q2 | distribution | all galaxies within petroRad_r bin 7 | g | n=261,642 [41680, 64233, 57522, 43424, 24373, 14886, 8203, 3697, 1671, 1953] |
 | Q3 | by-facet | petroRad_r bins 3 and 7 | g | n=261,740 [1882, 6934, 11698, 15323, 26800, 33908, 36069, 36540, 39598, 52988] / n=261,642 [41680, 64233, 57522, 43424, 24373, 14886, 8203, 3697, 1671, 1953] / TV=0.6537 |
 | Q4 | distribution | all galaxies within redshift bin 1 | r | n=261,629 [87343, 90368, 66592, 9697, 2202, 738, 533, 679, 1684, 1793] |
@@ -508,7 +508,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 4 | z | n=261,642 [67, 413, 5124, 91578, 101691, 20555, 13425, 10631, 7577, 10581] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 4 | z | n=261,642 [67, 413, 5124, 91578, 101691, 20555, 13425, 10631, 7577, 10581] |
 | Q2 | distribution | all galaxies within redshift bin 4 | z | n=261,642 [67, 413, 5124, 91578, 101691, 20555, 13425, 10631, 7577, 10581] |
 | Q3 | by-facet | z bins 4 and 5 | i | n=261,644 [28, 50, 69, 14682, 222149, 24187, 183, 28, 117, 151] / n=261,647 [8, 16, 26, 225, 22540, 192923, 43776, 1466, 438, 229] / TV=0.8185 |
 | Q4 | by-facet | z bins 4 and 5 within r bin 1 | i | n=62 [4, 34, 16, 7, 0, 0, 0, 1, 0, 0] / n=20 [0, 7, 7, 4, 1, 0, 0, 0, 1, 0] / TV=0.2790 |
@@ -583,7 +583,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 8 | u | n=261,646 [30, 70, 1283, 21956, 31014, 35044, 38515, 41557, 44127, 48050] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 8 | u | n=261,646 [30, 70, 1283, 21956, 31014, 35044, 38515, 41557, 44127, 48050] |
 | Q2 | distribution | all galaxies within petroRad_r bin 8 | redshift | n=261,651 [52974, 54874, 46716, 29038, 20013, 13922, 11811, 11859, 12303, 8141] |
 | Q3 | distribution | all galaxies within r bin 4 | r | n=261,646 [0, 0, 0, 0, 261646, 0, 0, 0, 0, 0] |
 | Q4 | by-facet | redshift bins 2 and 7 | g | n=261,632 [17497, 81435, 131122, 20555, 4563, 2648, 1762, 1030, 483, 537] / n=261,643 [17, 27, 40, 1194, 15737, 36377, 47850, 59878, 61538, 38985] / TV=0.9530 |
@@ -633,7 +633,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
+| Q1 | root facet(r); evidence: distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q2 | by-facet | redshift bins 2 and 8 | z | n=261,634 [41789, 101991, 77869, 15448, 8436, 4111, 2066, 1463, 1578, 6883] / n=261,646 [7, 12, 45, 1242, 10811, 30573, 43499, 62955, 81708, 30794] / TV=0.9012 |
 | Q3 | by-facet | redshift bins 2 and 8 | u | n=261,629 [16636, 79450, 129222, 22220, 5388, 2951, 2182, 1636, 1371, 573] / n=261,646 [30, 70, 1283, 21956, 31014, 35044, 38515, 41557, 44127, 48050] / TV=0.8569 |
 | Q4 | by-facet | r bins 0 and 9 | petroRad_r | n=261,593 [301, 335, 1296, 1776, 4500, 11036, 23050, 44380, 70061, 104858] / n=261,643 [121296, 41809, 10623, 49464, 20216, 488, 19, 2020, 5002, 10706] / TV=0.8989 |
@@ -658,7 +658,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
+| Q1 | root facet(u); evidence: distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q2 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q3 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q4 | by-facet | petroRad_r bins 2 and 7 | u | n=261,641 [2574, 7543, 15871, 18525, 31694, 36045, 37484, 37833, 38215, 35857] / n=261,642 [40026, 65726, 52965, 32253, 16631, 12016, 10456, 9614, 9702, 12253] / TV=0.5598 |
@@ -708,7 +708,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 0 | r | n=261,633 [139481, 60467, 38944, 6717, 2301, 1116, 1015, 1706, 4848, 5038] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 0 | r | n=261,633 [139481, 60467, 38944, 6717, 2301, 1116, 1015, 1706, 4848, 5038] |
 | Q2 | distribution | all galaxies within redshift bin 0 | r | n=261,633 [139481, 60467, 38944, 6717, 2301, 1116, 1015, 1706, 4848, 5038] |
 | Q3 | distribution | all galaxies within petroRad_r bin 3 | petroRad_r | n=261,793 [0, 0, 0, 261793, 0, 0, 0, 0, 0, 0] |
 | Q4 | distribution | all galaxies within redshift bin 3 | g | n=261,635 [185, 3474, 54835, 148117, 29785, 11702, 6205, 3669, 2085, 1578] |
@@ -883,7 +883,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q3 | distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
 | Q4 | by-facet | redshift bins 2 and 8 within r bin 3 | petroRad_r | n=20,185 [1416, 3155, 3490, 1751, 2525, 2798, 2447, 1470, 679, 454] / n=239 [17, 3, 2, 45, 18, 3, 2, 5, 4, 140] / TV=0.6658 |
@@ -908,7 +908,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 3 | g | n=261,641 [14, 596, 22065, 207693, 30834, 109, 41, 45, 42, 202] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 3 | g | n=261,641 [14, 596, 22065, 207693, 30834, 109, 41, 45, 42, 202] |
 | Q2 | distribution | all galaxies within petroRad_r bin 6 | g | n=261,643 [21480, 46765, 54514, 50554, 35677, 24001, 15435, 9017, 3398, 802] |
 | Q3 | distribution | all galaxies within redshift bin 2 | redshift | n=261,645 [0, 0, 261645, 0, 0, 0, 0, 0, 0, 0] |
 | Q4 | by-facet | petroRad_r bins 0 and 9 within r bin 3 | z | n=3,942 [2, 6, 89, 1569, 1663, 476, 70, 35, 15, 17] / n=11,496 [2, 10, 1684, 8726, 790, 115, 29, 23, 23, 94] / TV=0.4888 |
@@ -933,7 +933,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | by-facet | petroRad_r bins 2 and 6 within r bin 1 | g | n=6,715 [380, 5074, 1259, 0, 1, 0, 0, 0, 0, 1] / n=47,519 [3459, 30841, 13197, 5, 7, 5, 2, 0, 1, 2] / TV=0.1067 |
 | Q3 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q4 | by-facet | petroRad_r bins 2 and 6 | g | n=261,641 [1495, 7387, 14813, 17509, 30058, 40224, 46443, 43836, 34874, 25002] / n=261,643 [21480, 46765, 54514, 50554, 35677, 24001, 15435, 9017, 3398, 802] / TV=0.5264 |
@@ -983,7 +983,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 7 | u | n=261,643 [26, 69, 932, 19385, 29632, 34908, 39060, 42944, 45778, 48909] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 7 | u | n=261,643 [26, 69, 932, 19385, 29632, 34908, 39060, 42944, 45778, 48909] |
 | Q2 | by-facet | redshift bins 2 and 7 | petroRad_r | n=261,645 [9979, 8119, 10578, 8363, 17918, 33009, 48869, 59580, 46716, 18514] / n=261,644 [26872, 44084, 41875, 37903, 32900, 23921, 14061, 7031, 11859, 21138] / TV=0.5018 |
 | Q3 | distribution | all galaxies within redshift bin 7 | u | n=261,643 [26, 69, 932, 19385, 29632, 34908, 39060, 42944, 45778, 48909] |
 | Q4 | distribution | all galaxies within petroRad_r bin 2 | g | n=261,641 [1495, 7387, 14813, 17509, 30058, 40224, 46443, 43836, 34874, 25002] |
@@ -1108,7 +1108,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 9 | i | n=261,641 [36, 48, 60, 293, 1042, 3066, 4979, 10317, 64671, 177129] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 9 | i | n=261,641 [36, 48, 60, 293, 1042, 3066, 4979, 10317, 64671, 177129] |
 | Q2 | distribution | all galaxies within r bin 8 | r | n=261,647 [0, 0, 0, 0, 0, 0, 0, 0, 261647, 0] |
 | Q3 | distribution | all galaxies within petroRad_r bin 2 | i | n=261,643 [1218, 6381, 12507, 17459, 32620, 40741, 50264, 52909, 37188, 10356] |
 | Q4 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
@@ -1183,7 +1183,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 1 | u | n=261,625 [74084, 113602, 64873, 4857, 1479, 828, 615, 524, 569, 194] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 1 | u | n=261,625 [74084, 113602, 64873, 4857, 1479, 828, 615, 524, 569, 194] |
 | Q2 | distribution | all galaxies within petroRad_r bin 5 | i | n=261,644 [11132, 31159, 39500, 50230, 42907, 34895, 28090, 18184, 4809, 738] |
 | Q3 | distribution | all galaxies within redshift bin 3 | petroRad_r | n=261,646 [18701, 13472, 18253, 14253, 26435, 39917, 45670, 43157, 29038, 12750] |
 | Q4 | distribution | all galaxies within petroRad_r bin 0 | r | n=261,645 [301, 278, 941, 3942, 7408, 10576, 18314, 33640, 64949, 121296] |
@@ -1287,7 +1287,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
+| Q1 | root facet(u); evidence: distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q2 | by-facet | r bins 0 and 9 | u | n=261,591 [178651, 75602, 6521, 260, 63, 47, 53, 57, 176, 161] / n=261,643 [158, 129, 328, 15152, 38773, 46498, 46328, 43658, 39095, 31524] / TV=0.9945 |
 | Q3 | by-facet | petroRad_r bins 2 and 8 | u | n=261,641 [2574, 7543, 15871, 18525, 31694, 36045, 37484, 37833, 38215, 35857] / n=261,649 [68162, 61427, 34146, 21859, 14505, 12193, 11484, 11472, 11897, 14504] / TV=0.5392 |
 | Q4 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
@@ -1312,7 +1312,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | by-facet | r bins 1 and 8 | petroRad_r | n=261,646 [278, 2126, 6716, 6617, 16023, 30470, 47520, 63700, 59967, 28229] / n=261,647 [64949, 59703, 39303, 39918, 23977, 5521, 234, 1007, 9677, 17358] / TV=0.7494 |
 | Q3 | by-facet | petroRad_r bins 2 and 8 | g | n=261,641 [1495, 7387, 14813, 17509, 30058, 40224, 46443, 43836, 34874, 25002] / n=261,649 [70041, 61484, 36025, 25491, 18085, 12941, 10222, 9426, 8521, 9413] / TV=0.5803 |
 | Q4 | by-facet | r bins 1 and 8 | petroRad_r | n=261,646 [278, 2126, 6716, 6617, 16023, 30470, 47520, 63700, 59967, 28229] / n=261,647 [64949, 59703, 39303, 39918, 23977, 5521, 234, 1007, 9677, 17358] / TV=0.7494 |
@@ -1437,7 +1437,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 9 | r | n=261,643 [0, 0, 0, 0, 0, 0, 0, 0, 0, 261643] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 9 | r | n=261,643 [0, 0, 0, 0, 0, 0, 0, 0, 0, 261643] |
 | Q2 | by-facet | g bins 1 and 8 | petroRad_r | n=261,645 [483, 2623, 7387, 6934, 15897, 29391, 46765, 64233, 61484, 26448] / n=261,644 [65390, 55328, 34874, 39598, 25800, 11134, 3398, 1671, 8521, 15930] / TV=0.7173 |
 | Q3 | by-facet | g bins 1 and 8 within r bin 6 | petroRad_r | n=2 [0, 0, 0, 2, 0, 0, 0, 0, 0, 0] / n=19,673 [662, 2195, 2991, 3496, 2833, 2250, 1359, 430, 1074, 2383] / TV=0.8223 |
 | Q4 | by-facet | g bins 1 and 8 within r bin 8 | petroRad_r | n=3 [0, 0, 0, 2, 1, 0, 0, 0, 0, 0] / n=81,678 [16808, 21568, 13769, 11498, 7770, 2152, 110, 219, 2828, 4956] / TV=0.7641 |
@@ -1462,7 +1462,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q3 | by-facet | r bins 2 and 6 | i | n=261,643 [12, 21104, 230243, 10056, 31, 16, 17, 9, 29, 126] / n=261,649 [3, 0, 4, 32, 616, 50896, 153847, 49674, 5900, 677] / TV=0.9990 |
 | Q4 | by-facet | r bins 2 and 6 | i | n=261,643 [12, 21104, 230243, 10056, 31, 16, 17, 9, 29, 126] / n=261,649 [3, 0, 4, 32, 616, 50896, 153847, 49674, 5900, 677] / TV=0.9990 |
@@ -1612,7 +1612,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | i | n=2,616,391 [261590, 261646, 261644, 261642, 261649, 261652, 261633, 261645, 261646, 261644] |
+| Q1 | root facet(i); evidence: distribution | all galaxies | i | n=2,616,391 [261590, 261646, 261644, 261642, 261649, 261652, 261633, 261645, 261646, 261644] |
 | Q2 | distribution | all galaxies | i | n=2,616,391 [261590, 261646, 261644, 261642, 261649, 261652, 261633, 261645, 261646, 261644] |
 | Q3 | distribution | all galaxies | i | n=2,616,391 [261590, 261646, 261644, 261642, 261649, 261652, 261633, 261645, 261646, 261644] |
 | Q4 | by-facet | redshift bins 2 and 6 within r bin 6 | u | n=1,312 [0, 4, 43, 433, 255, 166, 148, 124, 101, 38] / n=76,436 [0, 0, 40, 3184, 8472, 11031, 12441, 13209, 13846, 14213] / TV=0.4072 |
@@ -1637,7 +1637,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 0 | u | n=261,630 [169782, 60735, 16834, 7916, 2605, 1186, 750, 684, 906, 232] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 0 | u | n=261,630 [169782, 60735, 16834, 7916, 2605, 1186, 750, 684, 906, 232] |
 | Q2 | distribution | all galaxies within redshift bin 0 | u | n=261,630 [169782, 60735, 16834, 7916, 2605, 1186, 750, 684, 906, 232] |
 | Q3 | by-facet | r bins 1 and 8 | redshift | n=261,646 [60467, 90368, 95175, 15405, 129, 18, 9, 16, 17, 42] / n=261,647 [4848, 1684, 2842, 5983, 5593, 7785, 23294, 53712, 93494, 62412] / TV=0.9404 |
 | Q4 | by-facet | r bins 1 and 8 | redshift | n=261,646 [60467, 90368, 95175, 15405, 129, 18, 9, 16, 17, 42] / n=261,647 [4848, 1684, 2842, 5983, 5593, 7785, 23294, 53712, 93494, 62412] / TV=0.9404 |
@@ -1687,7 +1687,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
 | Q2 | by-facet | redshift bins 2 and 7 within r bin 5 | g | n=2,344 [1, 0, 4, 686, 1447, 166, 12, 7, 8, 13] / n=42,652 [0, 0, 0, 128, 8328, 17422, 12580, 3172, 803, 219] / TV=0.7143 |
 | Q3 | distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
 | Q4 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
@@ -1762,7 +1762,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | by-facet | petroRad_r bins 2 and 7 | u | n=261,641 [2574, 7543, 15871, 18525, 31694, 36045, 37484, 37833, 38215, 35857] / n=261,642 [40026, 65726, 52965, 32253, 16631, 12016, 10456, 9614, 9702, 12253] / TV=0.5598 |
 | Q3 | by-facet | petroRad_r bins 2 and 8 within r bin 3 | z | n=19,124 [0, 0, 417, 14188, 4262, 227, 7, 2, 4, 17] / n=23,838 [0, 4, 4333, 18115, 1172, 143, 22, 13, 9, 27] / TV=0.1796 |
 | Q4 | by-facet | petroRad_r bins 2 and 8 within r bin 3 | z | n=19,124 [0, 0, 417, 14188, 4262, 227, 7, 2, 4, 17] / n=23,838 [0, 4, 4333, 18115, 1172, 143, 22, 13, 9, 27] / TV=0.1796 |
@@ -1912,7 +1912,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
+| Q1 | root facet(r); evidence: distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q2 | by-facet | redshift bins 2 and 6 | g | n=261,632 [17497, 81435, 131122, 20555, 4563, 2648, 1762, 1030, 483, 537] / n=261,645 [6, 5, 24, 1409, 22003, 54577, 65937, 62756, 40408, 14520] / TV=0.9523 |
 | Q3 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q4 | by-facet | u bins 3 and 7 | r | n=261,651 [260, 3512, 38986, 79690, 34549, 29980, 20703, 16038, 22781, 15152] / n=261,643 [57, 105, 586, 15940, 32853, 36743, 41714, 45222, 44765, 43658] / TV=0.4107 |
@@ -1937,7 +1937,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
 | Q2 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q3 | distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
 | Q4 | by-facet | u bins 1 and 8 | r | n=261,645 [75602, 101063, 72934, 11129, 591, 105, 39, 22, 31, 129] / n=261,642 [176, 188, 621, 13873, 31769, 37131, 42931, 48097, 47761, 39095] / TV=0.9502 |
@@ -1962,7 +1962,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | by-facet | g bins 1 and 8 | petroRad_r | n=261,645 [483, 2623, 7387, 6934, 15897, 29391, 46765, 64233, 61484, 26448] / n=261,644 [65390, 55328, 34874, 39598, 25800, 11134, 3398, 1671, 8521, 15930] / TV=0.7173 |
 | Q3 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q4 | distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
@@ -1987,7 +1987,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | by-facet | petroRad_r bins 2 and 6 | g | n=261,641 [1495, 7387, 14813, 17509, 30058, 40224, 46443, 43836, 34874, 25002] / n=261,643 [21480, 46765, 54514, 50554, 35677, 24001, 15435, 9017, 3398, 802] / TV=0.5264 |
 | Q3 | by-facet | petroRad_r bins 2 and 6 within r bin 3 | g | n=19,124 [1, 105, 3169, 13177, 2643, 5, 1, 2, 5, 16] / n=51,690 [1, 53, 2742, 43309, 5547, 7, 3, 4, 6, 18] / TV=0.1488 |
 | Q4 | by-facet | petroRad_r bins 2 and 6 | r | n=261,645 [1296, 6716, 12587, 19124, 33556, 41675, 48166, 48599, 39303, 10623] / n=261,645 [23050, 47520, 54439, 51691, 35982, 26789, 16527, 5394, 234, 19] / TV=0.5328 |
@@ -2037,7 +2037,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 8 | g | n=261,647 [2, 3, 13, 255, 5062, 16237, 23087, 32121, 81678, 103189] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 8 | g | n=261,647 [2, 3, 13, 255, 5062, 16237, 23087, 32121, 81678, 103189] |
 | Q2 | by-facet | petroRad_r bins 4 and 5 | z | n=261,495 [4510, 16877, 22241, 32816, 39228, 39255, 36038, 30553, 23885, 16092] / n=261,644 [11538, 32459, 38855, 49728, 43109, 34444, 26629, 16987, 6415, 1480] / TV=0.2291 |
 | Q3 | by-facet | petroRad_r bins 4 and 5 within r bin 5 | z | n=36,791 [0, 0, 1, 27, 5670, 22436, 7341, 1062, 181, 73] / n=34,042 [0, 0, 0, 6, 5899, 20653, 6325, 954, 146, 59] / TV=0.0192 |
 | Q4 | by-facet | petroRad_r bins 4 and 5 within r bin 3 | z | n=33,345 [2, 6, 1731, 28285, 3143, 136, 12, 5, 1, 24] / n=50,340 [0, 2, 3954, 42899, 3277, 178, 10, 5, 2, 13] / TV=0.0306 |
@@ -2137,7 +2137,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies | redshift | n=2,616,449 [261645, 261645, 261645, 261646, 261644, 261645, 261645, 261644, 261646, 261644] |
 | Q2 | by-facet | r bins 3 and 7 | u | n=261,641 [1483, 11129, 22891, 79690, 51546, 30270, 20944, 15940, 13873, 13875] / n=261,639 [6, 22, 917, 16038, 27548, 35403, 41192, 45222, 48097, 47194] / TV=0.4671 |
 | Q3 | by-facet | petroRad_r bins 2 and 8 | g | n=261,641 [1495, 7387, 14813, 17509, 30058, 40224, 46443, 43836, 34874, 25002] / n=261,649 [70041, 61484, 36025, 25491, 18085, 12941, 10222, 9426, 8521, 9413] / TV=0.5803 |
 | Q4 | distribution | all galaxies within redshift bin 8 | redshift | n=261,646 [0, 0, 0, 0, 0, 0, 0, 0, 261646, 0] |
@@ -2187,7 +2187,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
+| Q1 | root facet(g); evidence: distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
 | Q2 | distribution | all galaxies within r bin 4 | redshift | n=261,646 [2301, 2202, 7901, 28233, 115379, 67538, 24441, 9811, 3116, 724] |
 | Q3 | distribution | all galaxies within r bin 4 | redshift | n=261,646 [2301, 2202, 7901, 28233, 115379, 67538, 24441, 9811, 3116, 724] |
 | Q4 | by-facet | petroRad_r bins 1 and 8 | z | n=261,645 [294, 1887, 4744, 5682, 14177, 24649, 45721, 61806, 63821, 38864] / n=261,649 [70781, 56319, 42612, 27119, 17547, 13844, 11584, 9828, 7804, 4211] / TV=0.7170 |
@@ -2312,7 +2312,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
+| Q1 | root facet(r); evidence: distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q2 | by-facet | petroRad_r bins 1 and 8 | redshift | n=261,645 [3601, 5894, 8119, 13472, 18673, 40006, 44050, 44084, 44495, 39251] / n=261,651 [52974, 54874, 46716, 29038, 20013, 13922, 11811, 11859, 12303, 8141] / TV=0.5880 |
 | Q3 | distribution | all galaxies within petroRad_r bin 1 | i | n=261,644 [307, 1904, 4814, 7059, 14749, 24308, 43541, 63409, 63290, 38263] |
 | Q4 | by-facet | petroRad_r bins 1 and 8 | z | n=261,645 [294, 1887, 4744, 5682, 14177, 24649, 45721, 61806, 63821, 38864] / n=261,649 [70781, 56319, 42612, 27119, 17547, 13844, 11584, 9828, 7804, 4211] / TV=0.7170 |
@@ -2462,7 +2462,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
+| Q1 | root facet(r); evidence: distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q2 | distribution | all galaxies within redshift bin 3 | u | n=261,635 [745, 7172, 42305, 91361, 41354, 24984, 18528, 14890, 12056, 8240] |
 | Q3 | by-facet | petroRad_r bins 2 and 6 within r bin 6 | z | n=48,166 [0, 0, 0, 0, 133, 8721, 24722, 12458, 1959, 173] / n=16,527 [0, 0, 0, 0, 271, 5362, 7295, 2943, 521, 135] / TV=0.1616 |
 | Q4 | by-facet | petroRad_r bins 2 and 6 within r bin 6 | z | n=48,166 [0, 0, 0, 0, 133, 8721, 24722, 12458, 1959, 173] / n=16,527 [0, 0, 0, 0, 271, 5362, 7295, 2943, 521, 135] / TV=0.1616 |
@@ -2487,7 +2487,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 4 | redshift | n=261,644 [0, 0, 0, 0, 261644, 0, 0, 0, 0, 0] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 4 | redshift | n=261,644 [0, 0, 0, 0, 261644, 0, 0, 0, 0, 0] |
 | Q2 | distribution | all galaxies within r bin 1 | z | n=261,645 [18996, 204009, 37698, 684, 62, 20, 17, 15, 14, 130] |
 | Q3 | distribution | all galaxies within redshift bin 4 | redshift | n=261,644 [0, 0, 0, 0, 261644, 0, 0, 0, 0, 0] |
 | Q4 | by-facet | redshift bins 0 and 9 | g | n=261,630 [160314, 67256, 16937, 5091, 4894, 4080, 1717, 430, 266, 645] / n=261,641 [30, 69, 113, 978, 5147, 13169, 23379, 40941, 72023, 105792] / TV=0.9495 |
@@ -2566,7 +2566,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within petroRad_r bin 6 | z | n=261,643 [24497, 49992, 52910, 52008, 35722, 24642, 13815, 6032, 1529, 496] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies within petroRad_r bin 6 | z | n=261,643 [24497, 49992, 52910, 52008, 35722, 24642, 13815, 6032, 1529, 496] |
 | Q2 | distribution | all galaxies within petroRad_r bin 6 | z | n=261,643 [24497, 49992, 52910, 52008, 35722, 24642, 13815, 6032, 1529, 496] |
 | Q3 | by-facet | petroRad_r bins 4 and 5 | z | n=261,495 [4510, 16877, 22241, 32816, 39228, 39255, 36038, 30553, 23885, 16092] / n=261,644 [11538, 32459, 38855, 49728, 43109, 34444, 26629, 16987, 6415, 1480] / TV=0.2291 |
 | Q4 | by-facet | petroRad_r bins 4 and 5 within r bin 8 | z | n=23,977 [1, 1, 2, 0, 5, 182, 1981, 8568, 9769, 3468] / n=5,521 [0, 0, 0, 0, 0, 46, 519, 2262, 2124, 570] / TV=0.0645 |
@@ -2616,7 +2616,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
+| Q1 | root facet(r); evidence: distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q2 | by-facet | r bins 1 and 8 | g | n=261,643 [32918, 166286, 62213, 66, 42, 22, 12, 10, 7, 67] / n=261,647 [2, 3, 13, 255, 5062, 16237, 23087, 32121, 81678, 103189] / TV=0.9991 |
 | Q3 | by-facet | r bins 1 and 8 | g | n=261,643 [32918, 166286, 62213, 66, 42, 22, 12, 10, 7, 67] / n=261,647 [2, 3, 13, 255, 5062, 16237, 23087, 32121, 81678, 103189] / TV=0.9991 |
 | Q4 | by-facet | r bins 1 and 8 | g | n=261,643 [32918, 166286, 62213, 66, 42, 22, 12, 10, 7, 67] / n=261,647 [2, 3, 13, 255, 5062, 16237, 23087, 32121, 81678, 103189] / TV=0.9991 |
@@ -2641,7 +2641,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
+| Q1 | root facet(z); evidence: distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
 | Q2 | distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
 | Q3 | by-facet | redshift bins 1 and 8 | z | n=261,625 [89577, 82408, 65432, 12911, 3520, 1471, 729, 453, 603, 4521] / n=261,646 [7, 12, 45, 1242, 10811, 30573, 43499, 62955, 81708, 30794] / TV=0.9518 |
 | Q4 | by-facet | redshift bins 1 and 8 within r bin 3 | z | n=9,697 [1, 7, 324, 5707, 3040, 514, 35, 14, 10, 45] / n=239 [0, 2, 34, 159, 34, 3, 2, 1, 1, 3] / TV=0.2118 |
@@ -2666,7 +2666,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
 | Q2 | by-facet | redshift bins 1 and 8 | i | n=261,628 [88289, 85597, 67923, 10343, 3029, 1053, 522, 443, 926, 3503] / n=261,646 [13, 18, 33, 787, 8206, 28061, 42496, 62055, 89134, 30843] / TV=0.9605 |
 | Q3 | by-facet | petroRad_r bins 0 and 9 | u | n=261,645 [619, 1761, 6957, 32801, 33359, 38625, 42190, 43134, 39303, 22896] / n=261,639 [108229, 24774, 12625, 17083, 15890, 14981, 14442, 14616, 15920, 23079] / TV=0.5216 |
 | Q4 | by-facet | petroRad_r bins 0 and 9 within r bin 8 | u | n=64,949 [4, 10, 344, 12009, 7293, 7268, 9061, 10744, 11061, 7155] / n=17,358 [0, 1, 35, 1367, 2109, 2235, 2336, 2612, 2822, 3841] / TV=0.1372 |
@@ -2716,7 +2716,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within redshift bin 7 | u | n=261,643 [26, 69, 932, 19385, 29632, 34908, 39060, 42944, 45778, 48909] |
+| Q1 | root facet(redshift); evidence: distribution | all galaxies within redshift bin 7 | u | n=261,643 [26, 69, 932, 19385, 29632, 34908, 39060, 42944, 45778, 48909] |
 | Q2 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q3 | distribution | all galaxies within redshift bin 7 | u | n=261,643 [26, 69, 932, 19385, 29632, 34908, 39060, 42944, 45778, 48909] |
 | Q4 | by-facet | petroRad_r bins 1 and 8 | i | n=261,644 [307, 1904, 4814, 7059, 14749, 24308, 43541, 63409, 63290, 38263] / n=261,650 [70760, 58362, 41865, 25296, 18011, 13337, 11698, 9177, 8772, 4372] / TV=0.7088 |
@@ -2741,7 +2741,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 5 | r | n=261,644 [0, 0, 0, 0, 0, 261644, 0, 0, 0, 0] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 5 | r | n=261,644 [0, 0, 0, 0, 0, 261644, 0, 0, 0, 0] |
 | Q2 | by-facet | r bins 1 and 8 | z | n=261,645 [18996, 204009, 37698, 684, 62, 20, 17, 15, 14, 130] / n=261,647 [4, 7, 9, 37, 81, 1131, 12478, 69384, 116581, 61935] / TV=0.9988 |
 | Q3 | distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
 | Q4 | by-facet | r bins 4 and 5 | z | n=261,646 [3, 3, 31, 27236, 192667, 32441, 5438, 2166, 1024, 637] / n=261,644 [0, 2, 12, 264, 40082, 148678, 55801, 10851, 4022, 1932] / TV=0.6863 |
@@ -2816,7 +2816,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 4 | r | n=261,646 [0, 0, 0, 0, 261646, 0, 0, 0, 0, 0] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 4 | r | n=261,646 [0, 0, 0, 0, 261646, 0, 0, 0, 0, 0] |
 | Q2 | distribution | all galaxies within redshift bin 2 | g | n=261,632 [17497, 81435, 131122, 20555, 4563, 2648, 1762, 1030, 483, 537] |
 | Q3 | distribution | all galaxies within redshift bin 2 | g | n=261,632 [17497, 81435, 131122, 20555, 4563, 2648, 1762, 1030, 483, 537] |
 | Q4 | distribution | all galaxies within redshift bin 2 | g | n=261,632 [17497, 81435, 131122, 20555, 4563, 2648, 1762, 1030, 483, 537] |
@@ -3041,7 +3041,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
+| Q1 | root facet(u); evidence: distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q2 | by-facet | petroRad_r bins 4 and 5 | g | n=261,494 [4532, 15897, 24482, 30013, 37243, 36505, 32387, 28603, 25800, 26032] / n=261,644 [10502, 29391, 41535, 46538, 42820, 32744, 24356, 18098, 11134, 4526] / TV=0.2238 |
 | Q3 | by-facet | petroRad_r bins 4 and 5 within r bin 1 | g | n=16,023 [889, 11251, 3869, 3, 5, 0, 1, 0, 0, 5] / n=30,470 [1855, 20359, 8241, 4, 1, 2, 0, 2, 0, 6] / TV=0.0345 |
 | Q4 | by-facet | petroRad_r bins 4 and 5 within r bin 3 | g | n=33,345 [1, 75, 2397, 26141, 4682, 8, 6, 7, 5, 23] / n=50,340 [0, 47, 2897, 41097, 6273, 5, 4, 4, 4, 9] / TV=0.0324 |
@@ -3116,7 +3116,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
+| Q1 | root facet(petroRad_r); evidence: distribution | all galaxies | petroRad_r | n=2,616,449 [261645, 261645, 261645, 261793, 261497, 261644, 261645, 261645, 261651, 261639] |
 | Q2 | by-facet | redshift bins 3 and 7 | z | n=261,636 [2816, 25168, 67335, 101263, 23242, 10204, 6737, 5512, 5411, 13948] / n=261,642 [37, 22, 59, 2278, 19515, 50320, 61659, 66495, 50946, 10311] / TV=0.7703 |
 | Q3 | by-facet | r bins 1 and 8 | u | n=261,643 [59606, 101063, 96365, 3512, 336, 183, 131, 105, 188, 154] / n=261,647 [11, 31, 586, 22781, 27957, 33216, 38845, 44765, 47761, 45694] / TV=0.9800 |
 | Q4 | by-facet | r bins 1 and 8 | u | n=261,643 [59606, 101063, 96365, 3512, 336, 183, 131, 105, 188, 154] / n=261,647 [11, 31, 586, 22781, 27957, 33216, 38845, 44765, 47761, 45694] / TV=0.9800 |
@@ -3166,7 +3166,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 6 | g | n=261,649 [4, 2, 15, 1154, 11969, 41663, 99137, 84356, 19673, 3676] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 6 | g | n=261,649 [4, 2, 15, 1154, 11969, 41663, 99137, 84356, 19673, 3676] |
 | Q2 | by-facet | petroRad_r bins 2 and 8 | g | n=261,641 [1495, 7387, 14813, 17509, 30058, 40224, 46443, 43836, 34874, 25002] / n=261,649 [70041, 61484, 36025, 25491, 18085, 12941, 10222, 9426, 8521, 9413] / TV=0.5803 |
 | Q3 | by-facet | petroRad_r bins 2 and 8 within r bin 8 | g | n=39,303 [0, 0, 0, 5, 95, 1000, 3071, 5647, 13769, 15716] / n=9,677 [0, 0, 0, 4, 25, 328, 724, 1200, 2828, 4568] / TV=0.0811 |
 | Q4 | distribution | all galaxies within r bin 6 | g | n=261,649 [4, 2, 15, 1154, 11969, 41663, 99137, 84356, 19673, 3676] |
@@ -3191,7 +3191,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
+| Q1 | root facet(z); evidence: distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
 | Q2 | distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
 | Q3 | by-facet | redshift bins 4 and 5 within r bin 8 | z | n=5,593 [0, 0, 0, 1, 4, 27, 48, 122, 933, 4458] / n=7,785 [0, 0, 0, 0, 0, 4, 23, 664, 4302, 2792] / TV=0.4493 |
 | Q4 | by-facet | g bins 2 and 6 | u | n=261,644 [1261, 47780, 180648, 28439, 1566, 614, 369, 274, 378, 315] / n=261,645 [10, 12, 235, 18898, 38944, 40733, 41093, 40253, 39725, 41742] / TV=0.9134 |
@@ -3266,7 +3266,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
+| Q1 | root facet(g); evidence: distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
 | Q2 | by-facet | petroRad_r bins 2 and 8 within r bin 5 | i | n=41,675 [0, 0, 1, 3, 1554, 30043, 9539, 483, 47, 5] / n=11,951 [0, 0, 0, 0, 1658, 8776, 1449, 57, 9, 2] / TV=0.1149 |
 | Q3 | by-facet | petroRad_r bins 2 and 8 within r bin 5 | i | n=41,675 [0, 0, 1, 3, 1554, 30043, 9539, 483, 47, 5] / n=11,951 [0, 0, 0, 0, 1658, 8776, 1449, 57, 9, 2] / TV=0.1149 |
 | Q4 | distribution | all galaxies within r bin 2 | i | n=261,643 [12, 21104, 230243, 10056, 31, 16, 17, 9, 29, 126] |
@@ -3291,7 +3291,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
+| Q1 | root facet(r); evidence: distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
 | Q2 | by-facet | redshift bins 3 and 7 | i | n=261,636 [2419, 21442, 59849, 114693, 24205, 10245, 6470, 5576, 5725, 11012] / n=261,643 [37, 20, 42, 1470, 16985, 49525, 63213, 72323, 50622, 7406] / TV=0.7937 |
 | Q3 | by-facet | redshift bins 3 and 7 within r bin 6 | i | n=6,115 [2, 0, 1, 4, 22, 94, 1329, 2708, 1712, 243] / n=64,219 [0, 0, 0, 0, 41, 19873, 36520, 7643, 138, 4] / TV=0.6454 |
 | Q4 | distribution | all galaxies | r | n=2,616,396 [261593, 261646, 261646, 261643, 261646, 261644, 261649, 261639, 261647, 261643] |
@@ -3316,7 +3316,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies within r bin 5 | u | n=261,643 [22, 105, 2766, 29980, 36973, 37759, 37520, 36743, 37131, 42644] |
+| Q1 | root facet(r); evidence: distribution | all galaxies within r bin 5 | u | n=261,643 [22, 105, 2766, 29980, 36973, 37759, 37520, 36743, 37131, 42644] |
 | Q2 | by-facet | redshift bins 0 and 9 within r bin 3 | r | n=6,717 [0, 0, 0, 6717, 0, 0, 0, 0, 0, 0] / n=259 [0, 0, 0, 259, 0, 0, 0, 0, 0, 0] / TV=0.0000 |
 | Q3 | distribution | all galaxies within redshift bin 0 | r | n=261,633 [139481, 60467, 38944, 6717, 2301, 1116, 1015, 1706, 4848, 5038] |
 | Q4 | by-facet | g bins 1 and 8 within r bin 6 | redshift | n=2 [1, 0, 0, 1, 0, 0, 0, 0, 0, 0] / n=19,673 [8, 1, 4, 58, 542, 3359, 5439, 6004, 3909, 349] / TV=0.9966 |
@@ -3341,7 +3341,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
+| Q1 | root facet(z); evidence: distribution | all galaxies | z | n=2,616,384 [261581, 261646, 261644, 261645, 261644, 261647, 261642, 261648, 261648, 261639] |
 | Q2 | by-facet | petroRad_r bins 3 and 7 | redshift | n=261,793 [5776, 9318, 8363, 14253, 22478, 27351, 31793, 37903, 47626, 56932] / n=261,645 [35976, 53877, 59580, 43157, 28345, 16827, 11258, 7031, 3217, 2377] / TV=0.6145 |
 | Q3 | by-facet | petroRad_r bins 3 and 7 within r bin 8 | redshift | n=39,918 [64, 62, 97, 251, 276, 562, 2116, 5986, 16179, 14325] / n=1,007 [1, 0, 1, 6, 6, 6, 32, 72, 325, 558] / TV=0.1953 |
 | Q4 | by-facet | petroRad_r bins 3 and 7 within r bin 8 | redshift | n=39,918 [64, 62, 97, 251, 276, 562, 2116, 5986, 16179, 14325] / n=1,007 [1, 0, 1, 6, 6, 6, 32, 72, 325, 558] / TV=0.1953 |
@@ -3391,7 +3391,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
+| Q1 | root facet(u); evidence: distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q2 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q3 | by-facet | i bins 2 and 8 | u | n=261,641 [30749, 72442, 106936, 41458, 4832, 1785, 1127, 770, 809, 733] / n=261,646 [42, 93, 2134, 14325, 22313, 31617, 40339, 48155, 52934, 49694] / TV=0.8981 |
 | Q4 | by-facet | i bins 2 and 8 within r bin 3 | u | n=10,486 [16, 33, 1132, 6162, 1459, 576, 337, 255, 263, 253] / n=42 [2, 9, 6, 9, 4, 3, 3, 3, 2, 1] / TV=0.4176 |
@@ -3416,7 +3416,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
+| Q1 | root facet(u); evidence: distribution | all galaxies | u | n=2,616,379 [261576, 261645, 261644, 261651, 261641, 261648, 261644, 261643, 261642, 261645] |
 | Q2 | by-facet | r bins 4 and 5 | petroRad_r | n=261,646 [7408, 17104, 33556, 27684, 37267, 41985, 35982, 26432, 19035, 15193] / n=261,644 [10576, 27324, 41675, 35088, 36791, 34042, 26789, 15885, 11951, 21523] / TV=0.1347 |
 | Q3 | by-facet | r bins 4 and 5 | petroRad_r | n=261,646 [7408, 17104, 33556, 27684, 37267, 41985, 35982, 26432, 19035, 15193] / n=261,644 [10576, 27324, 41675, 35088, 36791, 34042, 26789, 15885, 11951, 21523] / TV=0.1347 |
 | Q4 | by-facet | r bins 4 and 5 | petroRad_r | n=261,646 [7408, 17104, 33556, 27684, 37267, 41985, 35982, 26432, 19035, 15193] / n=261,644 [10576, 27324, 41675, 35088, 36791, 34042, 26789, 15885, 11951, 21523] / TV=0.1347 |
@@ -3541,7 +3541,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
+| Q1 | root facet(g); evidence: distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
 | Q2 | by-facet | redshift bins 2 and 6 | u | n=261,629 [16636, 79450, 129222, 22220, 5388, 2951, 2182, 1636, 1371, 573] / n=261,645 [18, 31, 704, 16447, 29401, 35643, 40228, 43977, 46723, 48473] / TV=0.8804 |
 | Q3 | by-facet | r bins 1 and 8 | i | n=261,645 [9905, 230716, 20792, 107, 13, 5, 9, 9, 18, 71] / n=261,647 [2, 3, 1, 13, 26, 94, 2003, 44075, 169357, 46073] / TV=0.9994 |
 | Q4 | by-facet | redshift bins 2 and 6 | u | n=261,629 [16636, 79450, 129222, 22220, 5388, 2951, 2182, 1636, 1371, 573] / n=261,645 [18, 31, 704, 16447, 29401, 35643, 40228, 43977, 46723, 48473] / TV=0.8804 |
@@ -3591,7 +3591,7 @@ Policy: Qwen3.5-9B (WADE-refined).
 
 | Query | Operator | Population | Attribute | Query result |
 |---:|---|---|---|---|
-| Q1 | distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
+| Q1 | root facet(g); evidence: distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
 | Q2 | distribution | all galaxies | g | n=2,616,381 [261579, 261645, 261645, 261643, 261650, 261646, 261645, 261640, 261644, 261644] |
 | Q3 | by-facet | redshift bins 4 and 5 within r bin 6 | u | n=13,669 [0, 0, 119, 838, 1183, 1846, 2356, 2643, 2673, 2011] / n=58,641 [0, 0, 51, 1481, 5261, 7951, 9833, 11231, 11744, 11089] / TV=0.0504 |
 | Q4 | by-facet | redshift bins 4 and 5 | u | n=261,640 [88, 237, 3036, 35440, 45549, 41379, 37846, 34564, 32689, 30812] / n=261,645 [28, 55, 843, 16215, 30588, 36919, 40900, 43535, 45660, 46902] / TV=0.1570 |
