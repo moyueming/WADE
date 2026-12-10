@@ -1,0 +1,15 @@
+dataset: galaxy
+dataset_path: data/galaxy/galaxies.csv
+exploration_columns:
+  - u
+  - g
+  - r
+  - i
+  - z
+  - petroRad_r
+  - redshift
+n_bins: 10
+max_candidates: 10
+max_steps: 20
+allow_stop: false
+

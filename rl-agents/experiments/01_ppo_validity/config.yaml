@@ -1,0 +1,16 @@
+name: 01_ppo_validity
+algorithm: maskable_ppo
+env_config: ../../configs/env/galaxy.yaml
+reward:
+  mode: validity
+  lambda_validity: 1.0
+seeds: [0, 1, 2, 3, 4]
+training:
+  num_workers: 16
+  vector_backend: dummy
+  device: cpu
+  n_steps_per_worker: 256
+  batch_size: 512
+  torch_num_threads: 1
+total_timesteps: 102400
+

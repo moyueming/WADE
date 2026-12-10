@@ -1,0 +1,12 @@
+dataset_path: ../../data/galaxy/galaxies.csv
+n_bins: 10
+horizon: 20
+max_candidates: 10
+row_limit: null
+context: >-
+  Explore Galaxy populations to identify well-supported differences in redshift
+  and photometric properties. Use comparable reference populations and available
+  brightness strata to check whether apparent differences persist. Distinguish
+  facts implied by selection predicates from newly revealed evidence; account
+  for sample size and missing values. Useful continuations support, refine or
+  challenge earlier observations. Do not infer causality from these comparisons.

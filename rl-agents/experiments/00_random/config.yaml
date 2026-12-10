@@ -1,0 +1,16 @@
+name: 00_random
+algorithm: random
+env_config: ../../configs/env/galaxy.yaml
+reward:
+  mode: none
+  lambda_validity: 0.0
+seeds: [0, 1, 2, 3, 4]
+training:
+  num_workers: 16
+  vector_backend: dummy
+  device: cpu
+  n_steps_per_worker: 256
+  batch_size: 512
+  torch_num_threads: 2
+total_timesteps: 0
+

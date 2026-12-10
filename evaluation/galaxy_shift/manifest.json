@@ -1,0 +1,29 @@
+{
+  "protocol": "galaxy-brightness-mixture-v1",
+  "source": "../galaxy/galaxies.csv",
+  "source_sha256": "4a8af7c032745039e43fd7dd3abf2720da84a021e3f81c6e67f2e0d970f2e072",
+  "source_rows": 2616449,
+  "output_rows": 523290,
+  "output_sha256": "3f5497e0abebdd076f6d855a1dd0763b82b4a0340846db12a6bf122dae394d38",
+  "r_median": 19.91858,
+  "bright_rule": "finite r != -9999 and r <= source valid median",
+  "source_counts": {
+    "bright": 1308201,
+    "faint": 1308195,
+    "missing": 53
+  },
+  "output_counts": {
+    "bright": 392459,
+    "faint": 130820,
+    "missing": 11
+  },
+  "sampling_unit": "source row without replacement",
+  "seed": 20261126,
+  "generator": "PCG64",
+  "numpy": "2.4.6",
+  "training_table_overlap": "all output rows come from the source table",
+  "selection_inputs": [
+    "source row positions",
+    "r"
+  ]
+}
