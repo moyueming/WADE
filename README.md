@@ -55,7 +55,8 @@ Comparisons include frozen Qwen3.5 (0.8B, 4B and 9B), Gemma 3 4B IT, DeepAnalyze
 
 ## Data and weights
 
-- `weights/`: five PPO + WADE policies and the final Qwen3.5-9B LoRA adapter.
+- `weights/`: the RL archive contains one PPO + WADE policy checkpoint (`policy.pth`) for each training seed (0 to 4). To evaluate a seed, load its checkpoint into the PPO policy. The LLM archive contains the final LoRA adapter from GRPO + LoRA + WADE training. Load it on top of the Qwen3.5-9B base model linked above; the base weights are not included.
 - `rl-agents/main-method-expert-trajectories/` and `llm-agents/main-method-expert-trajectories/`: initial and midpoint review inputs, without labels (500 RL pairs and 1,000 LLM pairs per round).
 - `trajectory-data/`: insight recall and Galaxy distribution-shift results.
-- `evaluation/`: the authors' Galaxy brightness-shift subset and the AEWO execution ablation.
+- `evaluation/galaxy_shift/`: we sampled 523,290 rows from the original Galaxy table, increasing the share of bright galaxies from about 50% to 75%. This subset tests how frozen agents perform when the brightness distribution changes. The directory includes the table, sampling script and sampling manifest.
+- `evaluation/aewo-execution-ablation.zip`: compares the time to execute the same exploration trajectories using independent query execution, exact-result caching and AEWO. The archive includes the implementations, trajectories and runtimes for three runs at each concurrency level (4, 8 and 12).
