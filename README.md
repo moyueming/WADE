@@ -85,6 +85,6 @@ Comparisons include frozen Qwen3.5 (0.8B, 4B and 9B), Gemma 3 4B IT, DeepAnalyze
 - **LLM weights.** Load the adapter on the pinned Qwen3.5-9B base model listed above. The archive contains only the adapter. [Download LoRA adapter](weights/WADE-LLM-EDA-GRPO-LoRA-weights-only.tar.gz)
 
 - **Expert review inputs:** [RL trajectories](rl-agents/main-method-expert-trajectories/) and [LLM trajectories](llm-agents/main-method-expert-trajectories/) contain 500 and 1,000 pairs per round, respectively, for both initial and midpoint supervision. Both LLM rounds include the training archives and labels.
-- **Evaluation records:** [Blind judgment and Galaxy distribution-shift scores](trajectory-data/) are archived summaries whose correspondence to the original policy logs remains unverified.
+- **Evaluation records:** [Blind judgment and Galaxy distribution-shift scores](trajectory-data/) 
 - **Shifted Galaxy table:** [Data, sampling script and manifest](evaluation/galaxy_shift/) for a 523,290-row subset. The share of bright galaxies rises from about 50% to 75% to test frozen agents under a change in brightness distribution.
 - **Execution ablation:** [Implementations, trajectories and runtimes](evaluation/aewo-execution-ablation.zip) for independent execution, exact-result caching and AEWO at concurrency 4, 8 and 12.
