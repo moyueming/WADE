@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="-96 -13.2 698 209.4" role="img" aria-label="WADE">
+  <rect x="-96" y="-13.2" width="698" height="209.4" fill="white"/>
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="8" x2="500" y1="90" y2="90">
+      <stop stop-color="#62e92d"/><stop offset=".44" stop-color="#56c532"/><stop offset="1" stop-color="#21752e"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      #draw:target path {stroke-dasharray:1;animation:write var(--duration) ease-in-out var(--delay) both}
+      @keyframes write {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    }
+  </style>
+  <g id="draw" fill="none" stroke="url(#ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" style="--delay:0ms;--duration:520ms" d="M49 62C19 97 9 138 21 157C32 179 63 166 81 140C98 115 101 84 87 85C69 87 64 119 72 142C79 166 97 177 118 164C144 148 154 112 146 81C140 55 121 42 111 55C98 74 139 99 166 68"/>
+    <path pathLength="1" style="--delay:445ms;--duration:380ms" d="M193 168C180 132 194 66 220 53C243 42 254 55 252 90L249 145C249 168 265 179 278 162C297 133 268 103 236 100C211 96 173 102 170 123C167 144 201 148 215 119"/>
+    <path pathLength="1" style="--delay:765ms;--duration:350ms" d="M327 77C314 110 309 151 319 164C328 177 359 167 376 150C399 128 405 91 388 69C372 47 339 44 316 57C285 74 289 101 312 111C328 117 347 110 355 93"/>
+    <path pathLength="1" style="--delay:1010ms;--duration:95ms" d="M355 28Q366 24 368 12"/>
+    <path pathLength="1" style="--delay:1060ms;--duration:370ms" d="M484 70C479 44 448 46 436 63C415 91 431 116 455 118C472 120 484 104 465 98C443 90 419 106 412 127C402 160 427 177 455 169Q479 166 491 146"/>
+  </g>
+</svg>

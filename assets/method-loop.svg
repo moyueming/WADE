@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="622" viewBox="0 0 640 622" role="img" aria-labelledby="title desc">
+  <title id="title">Learning from exploration trajectories</title>
+  <desc id="desc">An expert LLM judge compares two Galaxy trajectories. WADE fits a trajectory reward and derives terminal and stepwise feedback to refine PPO and Qwen.</desc>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#d5e9df" stroke-width="1.5"/></pattern>
+    <style>
+      text{font-family:"Segoe UI",Arial,sans-serif;fill:#203c34}.title{font-size:27px;font-weight:700}.step{font-family:monospace;font-size:16px;font-weight:700;fill:#51776b}.meta{font-size:21px;fill:#3d594f}.rail{fill:none;stroke:#7f9f94;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 8}
+      @media(prefers-reduced-motion:no-preference){
+        .trace{stroke-dasharray:1;animation:trace 8s ease-in-out infinite}
+        .robot-eyes{transform-box:fill-box;transform-origin:center;animation:blink 8s ease-in-out infinite}
+        .reward{transform-box:fill-box;transform-origin:center bottom;animation:fit 8s ease-in-out infinite}
+        .pulse{animation:send 8s linear infinite}
+        .agent{animation:receive 8s ease-in-out infinite}
+      }
+      @keyframes trace{0%{stroke-dashoffset:1}18%,95%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+      @keyframes blink{0%,25%,29%,100%{transform:scaleY(1)}27%{transform:scaleY(.14)}}
+      @keyframes fit{0%,34%{transform:scaleY(.45)}49%,94%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+      @keyframes send{0%,51%{stroke-dashoffset:1;opacity:0}54%{opacity:1}76%{stroke-dashoffset:0;opacity:1}87%,100%{stroke-dashoffset:0;opacity:0}}
+      @keyframes receive{0%,73%,100%{stroke-opacity:0}80%,89%{stroke-opacity:1}}
+    </style>
+  </defs>
+  <rect width="640" height="622" rx="12" fill="#f8fbf8"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path class="rail" d="M320 125v15m0 110v15m0 110v15"/>
+    <g transform="translate(279 16)">
+      <rect y="6" width="82" height="68" rx="12" fill="#6aa78d"/><rect width="82" height="68" rx="12" fill="#e3f5e9" stroke="#88baa1" stroke-width="2"/>
+      <rect x="9" y="9" width="64" height="50" rx="4" fill="url(#grid)"/>
+      <g fill="none" stroke-width="4"><path class="trace" pathLength="1" d="m13 48 13-12 11 4 14-20 16-7" stroke="#198660"/><path class="trace" pathLength="1" d="m13 53 18-5 11-9 10 2 14-8" stroke="#7e6aa8"/></g>
+    </g>
+    <g transform="translate(269 131) scale(.34) rotate(-7 150 161)">
+      <path d="m156 101 8-41" fill="none" stroke="#8057c8" stroke-width="10"/>
+      <circle cx="165" cy="55" r="15" fill="#7646bd"/><circle cx="162" cy="51" r="12" fill="#ba92f5"/>
+      <rect x="22" y="140" width="35" height="60" rx="15" fill="#9974d6"/>
+      <rect x="240" y="137" width="36" height="62" rx="15" fill="#8157c5"/>
+      <rect x="39" y="98" width="220" height="148" rx="53" fill="#7651bc"/>
+      <rect x="34" y="86" width="220" height="148" rx="51" fill="#dabfff" stroke="#b393df" stroke-width="2"/>
+      <rect x="53" y="107" width="181" height="104" rx="36" fill="#55347e"/>
+      <path d="M59 154v-9q0-32 34-32h85" fill="none" stroke="#705098" stroke-width="4"/>
+      <g class="robot-eyes" fill="#ecdbff">
+        <rect x="89" y="137" width="19" height="32" rx="9.5"/>
+        <rect x="176" y="137" width="19" height="32" rx="9.5"/>
+      </g>
+      <path d="M123 175q19 22 39 0" fill="none" stroke="#edc9ff" stroke-width="6"/>
+    </g>
+    <g transform="translate(279 266)">
+      <rect y="6" width="82" height="68" rx="12" fill="#9684b5"/><rect width="82" height="68" rx="12" fill="#ede6f7" stroke="#af9ec9" stroke-width="2"/>
+      <g class="reward" fill="#8464a5"><rect x="16" y="39" width="11" height="13" rx="3"/><rect x="35" y="27" width="11" height="25" rx="3"/><rect x="54" y="15" width="11" height="37" rx="3"/></g>
+    </g>
+    <g transform="translate(279 391)">
+      <rect y="6" width="82" height="68" rx="12" fill="#9684b5"/><rect width="82" height="68" rx="12" fill="#ede6f7" stroke="#af9ec9" stroke-width="2"/>
+      <path d="M17 47h13V35h13V23h17" fill="none" stroke="#8464a5" stroke-width="5"/><circle cx="61" cy="23" r="7" fill="#70518d"/>
+    </g>
+    <g class="title" text-anchor="middle">
+      <text x="320" y="117">Galaxy trajectories</text>
+      <text x="320" y="242">Expert LLM judge</text>
+      <text x="320" y="367">Trajectory reward</text>
+      <text x="320" y="492">Terminal + stepwise feedback</text>
+    </g>
+    <path class="rail" d="M320 504v18m-152 17v-17h304v17"/>
+    <g class="pulse" fill="none" stroke="#32875f" stroke-width="5" stroke-dasharray="1">
+      <path pathLength="1" d="M320 504v18H168v18"/>
+      <path pathLength="1" d="M320 504v18h152v18"/>
+    </g>
+    <path d="m162 535 6 6 6-6m292 0 6 6 6-6" fill="none" stroke="#557c68" stroke-width="4"/>
+    <g transform="translate(24 550)">
+      <rect y="5" width="288" height="50" rx="10" fill="#85b7a0"/><rect width="288" height="50" rx="10" fill="#dcf2e7"/>
+      <rect class="agent" x="2" y="2" width="284" height="46" rx="8" fill="none" stroke="#288760" stroke-width="3" stroke-opacity="0"/>
+      <text x="144" y="33" text-anchor="middle" font-size="24" font-weight="700">PPO</text>
+    </g>
+    <g transform="translate(328 550)">
+      <rect y="5" width="288" height="50" rx="10" fill="#b59dcc"/><rect width="288" height="50" rx="10" fill="#eee6f7"/>
+      <rect class="agent" x="2" y="2" width="284" height="46" rx="8" fill="none" stroke="#8865a7" stroke-width="3" stroke-opacity="0"/>
+      <text x="144" y="33" text-anchor="middle" font-size="24" font-weight="700">Qwen · GRPO + LoRA</text>
+    </g>
+  </g>
+</svg>
