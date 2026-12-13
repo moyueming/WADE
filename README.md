@@ -51,7 +51,7 @@ done
 
 ### RL agent · PPO
 
-Train each policy for **204,800 interactions per seed** (seeds 0–4). PPO + WADE fits feedback before training and refreshes it at step 102,400. Each round collects 500 trajectory pairs across the five seeds. Evaluation uses 20 sessions per seed and 20 decisions per session.
+Train each policy for **204,800 interactions per seed** (seeds 0–4). PPO + WADE fits feedback before training and refreshes it at step 102,400. Each round collects 500 trajectory pairs across the five seeds: 250 share the first 5 decisions and 250 share the first 10. Evaluation uses 20 sessions per seed and 20 decisions per session.
 
 Run PPO + WADE with the five-seed runner. Set `KREDA_JUDGE_API_KEY`, `JUDGE_BASE_URL` and `MAX_CALLS` (the expert call budget per round) before labeling.
 
@@ -74,7 +74,7 @@ For plain PPO, use `run controls`. The runner also supports A2C, DQN and REINFOR
 
 Install `python -m pip install -e '.[llm]'` and download the pinned [Qwen3.5-9B base model](https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a). The training launchers use Ascend, CANN and `torch_npu`; mount the base model at `/model` and the restored Galaxy directory at `/galaxy`.
 
-For GRPO + LoRA + WADE, use `llm-agents/supervision/` to prepare initial feedback, then `llm-agents/grpo/phase-one/` for groups 1–16. Collect and label midpoint pairs, then use `llm-agents/grpo/phase-two/launch.sh fit` and `train` on the staged server. Training uses rank-4 LoRA and 32 groups of four 20-decision trajectories (2,560 decisions). Final evaluation uses 50 matched sessions (`llm-agents/evaluation/final50/`).
+For GRPO + LoRA + WADE, use `llm-agents/supervision/` to prepare initial feedback, then `llm-agents/grpo/phase-one/` for groups 1–16. After collecting and labeling midpoint pairs, run `llm-agents/grpo/phase-two/launch.sh fit` and `train` on the server with the group 16 checkpoint and training state. Training uses rank-4 LoRA and 32 groups of four 20-decision trajectories (2,560 decisions). For 50 matched evaluation sessions of up to 20 decision rounds, set `WADE_BASE_MODEL` and `WADE_IMAGE` and run `bash llm-agents/evaluation/final50/launch.sh`.
 
 Comparisons include frozen Qwen3.5 (0.8B, 4B and 9B), Gemma 3 4B IT, DeepAnalyze-8B and Qwen3.5-9B trained with execution feedback. Reward ablations compare fixed WADE feedback with curiosity and ATENA-style rewards.
 
@@ -84,7 +84,7 @@ Comparisons include frozen Qwen3.5 (0.8B, 4B and 9B), Gemma 3 4B IT, DeepAnalyze
 - **RL weights.** Load the `policy.pth` for the desired training seed (0–4). [Download PPO policies](weights/WADE-RL-EDA-PPO-weights-only.zip)
 - **LLM weights.** Load the adapter on the pinned Qwen3.5-9B base model listed above. The archive contains only the adapter. [Download LoRA adapter](weights/WADE-LLM-EDA-GRPO-LoRA-weights-only.tar.gz)
 
-- **Expert review inputs:** [RL trajectories](rl-agents/main-method-expert-trajectories/) and [LLM trajectories](llm-agents/main-method-expert-trajectories/) contain the initial and midpoint pairs without labels: 500 RL pairs and 1,000 LLM pairs per round.
-- **Evaluation records:** [Trajectory data](trajectory-data/) includes insight recall and Galaxy distribution-shift results.
+- **Expert review inputs:** [RL trajectories](rl-agents/main-method-expert-trajectories/) and [LLM trajectories](llm-agents/main-method-expert-trajectories/) contain 500 and 1,000 pairs per round, respectively, for both initial and midpoint supervision. Both LLM rounds include the training archives and labels.
+- **Evaluation records:** [Blind judgment and Galaxy distribution-shift scores](trajectory-data/) are archived summaries whose correspondence to the original policy logs remains unverified.
 - **Shifted Galaxy table:** [Data, sampling script and manifest](evaluation/galaxy_shift/) for a 523,290-row subset. The share of bright galaxies rises from about 50% to 75% to test frozen agents under a change in brightness distribution.
 - **Execution ablation:** [Implementations, trajectories and runtimes](evaluation/aewo-execution-ablation.zip) for independent execution, exact-result caching and AEWO at concurrency 4, 8 and 12.
