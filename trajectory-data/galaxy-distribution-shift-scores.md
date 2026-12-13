@@ -1,10 +1,20 @@
+## Scoring criteria
+
+For Relevance and Evidence, we count a comparison only if each of the two populations has at least 30 valid observations for the outcome attribute.
+
+1. Relevance: at least three distinct supported comparisons grouped by redshift, angular size (`petroRad_r`), or brightness (`r`).
+2. Evidence: at least three distinct comparisons with total variation distance of at least 0.08.
+3. Progress: an overall population comparison is linked to a comparison within at least one brightness stratum.
+4. Validation: an overall comparison is accompanied by comparisons within two distinct brightness strata.
+5. Coverage: the trajectory has at least 14 distinct requests and comparisons covering at least three outcome attributes.
+
 ## Score distributions
 
 | Policy | Galaxy table | Score 0 | Score 1 | Score 2 | Score 3 | Score 4 | Score 5 | Sum | Mean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Qwen3.5-9B (execution feedback) | Original | 4 | 21 | 19 | 5 | 1 | 0 | 78 | 1.56 |
 | Qwen3.5-9B (execution feedback) | Resampled | 3 | 16 | 23 | 7 | 1 | 0 | 87 | 1.74 |
-| Qwen3.5-9B (WADE-refined) | Original | 0 | 1 | 4 | 9 | 25 | 11 | 191 | 3.82 |
+| Qwen3.5-9B (WADE-refined) | Original | 1 | 1 | 6 | 12 | 21 | 9 | 178 | 3.56 |
 | Qwen3.5-9B (WADE-refined) | Resampled | 1 | 4 | 15 | 20 | 8 | 2 | 136 | 2.72 |
 
 ## Qwen3.5-9B (execution feedback), Original
@@ -121,56 +131,56 @@
 
 | Pair ID | trajectory ID | Blind presentation position | Score (0-5) |
 |---:|---|---:|---:|
-| 01 | 3-01 | 003 | 4 |
-| 02 | 3-02 | 104 | 4 |
-| 03 | 3-03 | 032 | 4 |
-| 04 | 3-04 | 137 | 3 |
-| 05 | 3-05 | 156 | 4 |
+| 01 | 3-01 | 003 | 3 |
+| 02 | 3-02 | 104 | 3 |
+| 03 | 3-03 | 032 | 2 |
+| 04 | 3-04 | 137 | 4 |
+| 05 | 3-05 | 156 | 3 |
 | 06 | 3-06 | 031 | 3 |
-| 07 | 3-07 | 112 | 5 |
+| 07 | 3-07 | 112 | 4 |
 | 08 | 3-08 | 118 | 4 |
-| 09 | 3-09 | 190 | 3 |
+| 09 | 3-09 | 190 | 4 |
 | 10 | 3-10 | 158 | 4 |
-| 11 | 3-11 | 116 | 5 |
+| 11 | 3-11 | 116 | 4 |
 | 12 | 3-12 | 176 | 3 |
-| 13 | 3-13 | 037 | 3 |
-| 14 | 3-14 | 157 | 4 |
-| 15 | 3-15 | 009 | 4 |
+| 13 | 3-13 | 037 | 5 |
+| 14 | 3-14 | 157 | 2 |
+| 15 | 3-15 | 009 | 5 |
 | 16 | 3-16 | 181 | 4 |
-| 17 | 3-17 | 082 | 4 |
+| 17 | 3-17 | 082 | 0 |
 | 18 | 3-18 | 106 | 4 |
-| 19 | 3-19 | 043 | 4 |
-| 20 | 3-20 | 172 | 5 |
-| 21 | 3-21 | 078 | 4 |
+| 19 | 3-19 | 043 | 5 |
+| 20 | 3-20 | 172 | 2 |
+| 21 | 3-21 | 078 | 3 |
 | 22 | 3-22 | 028 | 4 |
-| 23 | 3-23 | 152 | 5 |
-| 24 | 3-24 | 168 | 3 |
-| 25 | 3-25 | 081 | 4 |
-| 26 | 3-26 | 155 | 4 |
-| 27 | 3-27 | 062 | 4 |
-| 28 | 3-28 | 103 | 3 |
-| 29 | 3-29 | 177 | 2 |
+| 23 | 3-23 | 152 | 4 |
+| 24 | 3-24 | 168 | 4 |
+| 25 | 3-25 | 081 | 1 |
+| 26 | 3-26 | 155 | 5 |
+| 27 | 3-27 | 062 | 3 |
+| 28 | 3-28 | 103 | 4 |
+| 29 | 3-29 | 177 | 3 |
 | 30 | 3-30 | 002 | 4 |
-| 31 | 3-31 | 020 | 2 |
-| 32 | 3-32 | 060 | 5 |
+| 31 | 3-31 | 020 | 5 |
+| 32 | 3-32 | 060 | 4 |
 | 33 | 3-33 | 148 | 4 |
-| 34 | 3-34 | 027 | 5 |
+| 34 | 3-34 | 027 | 4 |
 | 35 | 3-35 | 039 | 5 |
 | 36 | 3-36 | 131 | 4 |
-| 37 | 3-37 | 047 | 1 |
-| 38 | 3-38 | 107 | 3 |
-| 39 | 3-39 | 183 | 4 |
-| 40 | 3-40 | 119 | 5 |
-| 41 | 3-41 | 141 | 4 |
-| 42 | 3-42 | 014 | 4 |
-| 43 | 3-43 | 094 | 2 |
-| 44 | 3-44 | 011 | 5 |
-| 45 | 3-45 | 073 | 3 |
-| 46 | 3-46 | 033 | 4 |
-| 47 | 3-47 | 083 | 2 |
-| 48 | 3-48 | 138 | 5 |
+| 37 | 3-37 | 047 | 2 |
+| 38 | 3-38 | 107 | 4 |
+| 39 | 3-39 | 183 | 3 |
+| 40 | 3-40 | 119 | 3 |
+| 41 | 3-41 | 141 | 3 |
+| 42 | 3-42 | 014 | 2 |
+| 43 | 3-43 | 094 | 4 |
+| 44 | 3-44 | 011 | 4 |
+| 45 | 3-45 | 073 | 5 |
+| 46 | 3-46 | 033 | 2 |
+| 47 | 3-47 | 083 | 4 |
+| 48 | 3-48 | 138 | 3 |
 | 49 | 3-49 | 115 | 5 |
-| 50 | 3-50 | 154 | 4 |
+| 50 | 3-50 | 154 | 5 |
 
 ## Qwen3.5-9B (WADE-refined), Resampled
 
