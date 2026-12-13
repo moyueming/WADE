@@ -51,7 +51,7 @@ done
 
 ### RL agent · PPO
 
-Train each policy for **204,800 interactions per seed** (seeds 0–4). PPO + WADE fits feedback before training and refreshes it at step 102,400. Each round collects 500 trajectory pairs across the five seeds: 250 share the first 5 decisions and 250 share the first 10. Evaluation uses 20 sessions per seed and 20 decisions per session.
+Train each policy for **204,800 interactions per seed** (seeds 0–4). PPO + WADE fits feedback before training and refreshes it at step 102,400. Each round collects 500 trajectory pairs across the five seeds: 250 share the first 5 decisions and 250 share the first 10. This lets the judge compare how agents proceed both early in a session and halfway through it, with the same number of decisions left for both branches of each pair. Evaluation uses 20 sessions per seed and 20 decisions per session. Across the five seeds, the final evaluation covers 100 trajectories per policy.
 
 Run PPO + WADE with the five-seed runner. Set `KREDA_JUDGE_API_KEY`, `JUDGE_BASE_URL` and `MAX_CALLS` (the expert call budget per round) before labeling.
 
