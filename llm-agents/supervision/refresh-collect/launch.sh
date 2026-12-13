@@ -24,11 +24,12 @@ test -s "$pilot/tools/kreda_llm_pilot/run.py"
 PYTHONPATH="$PWD" python3 - "$t" "$b" "$img" "$pilot" <<'PY'
 import hashlib,json,sys
 from pathlib import Path
-from refresh import CHECKPOINT,ADAPTER,CONFIG
+from refresh import source
 t,b,img,pilot=sys.argv[1:]
 t,b,pilot=map(Path,(t,b,pilot))
 setup=json.loads((t/"setup.json").read_bytes())
 r=json.loads((t/"refresh-required.json").read_bytes())
+CHECKPOINT,ADAPTER,CONFIG=source(setup,r)
 meta=json.loads((t/"progress.json").read_bytes())
 def sha(p):
     h=hashlib.sha256()
@@ -51,6 +52,7 @@ docker run --rm --network none --pull=never --cpus=4 --memory=44g \
   -v /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro \
   -v "$b/training/env-tf530-v1:/trainenv:ro" -v "$b/models/Qwen3.5-9B:/model:ro" \
   -v "$t/dev-adapter-016:/adapter:ro" -v "$PWD:/job:ro" -v "$out/merged:/merged" \
+  -v "$t/refresh-required.json:/seal.json:ro" \
   -e HF_HUB_OFFLINE=1 -e TORCH_DEVICE_BACKEND_AUTOLOAD=0 -e OMP_NUM_THREADS=4 \
   --entrypoint /bin/bash "$img" -ec '
     driver=/usr/local/Ascend/driver
@@ -58,7 +60,7 @@ docker run --rm --network none --pull=never --cpus=4 --memory=44g \
     test -n "$hal"
     export LD_LIBRARY_PATH="$(dirname "$hal"):$driver/lib64/common:$driver/lib64/driver${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
     cd /job
-    /trainenv/bin/python -uc "from refresh import ADAPTER; from merge_final import main; main(ADAPTER)"' 2>&1 | tee "$out/merge.log"
+    /trainenv/bin/python -uc "import json; from merge_final import main; main(json.load(open(\"/seal.json\"))[\"adapter_sha256\"])"' 2>&1 | tee "$out/merge.log"
 idle
 mkdir "$out/batch"
 docker run -d --pull=never --network none --name "$c" --shm-size=2g \

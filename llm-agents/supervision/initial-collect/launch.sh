@@ -6,9 +6,9 @@ svc=wade-qwen35-9b-test
 name=kreda-9b-initial-collect-1000-v1
 b=/root/.cache/modelscope/wade/training
 out="$b/initial-collect-1000-v1"
-pilot="${WADE_INITIAL_PILOT-$b/initial-collect-v1}"
+pilot="${WADE_INITIAL_PILOT:-}"
 mounts=()
-if [[ -n "$pilot" && ( -e "$pilot" || -n "${WADE_INITIAL_PILOT:-}" ) ]]; then
+if [[ -n "$pilot" ]]; then
   test -s "$pilot/complete.json" || { echo "Incomplete pilot: $pilot" >&2; exit 1; }
   mounts+=(-v "$pilot:/pilot-batch:ro")
 fi

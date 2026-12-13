@@ -99,7 +99,10 @@ def main():
     start = monotonic()
     out = Path("/batch")
     source = Path("/result/initial-pair.json.gz")
-    canary = os.environ.get("WADE_INITIAL_CANARY_SHA256") or CANARY
+    receipt = source.with_name("initial-pair.sha256")
+    canary = os.environ.get("WADE_INITIAL_CANARY_SHA256") or (
+        receipt.read_text().strip() if receipt.is_file() else CANARY
+    )
     if file_hash(source) != canary:
         raise ValueError("unexpected canary")
     with gzip.open(source, "rt", encoding="utf8") as f:

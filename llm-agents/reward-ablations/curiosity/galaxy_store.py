@@ -72,7 +72,8 @@ class GalaxyStore:
         self._frame.reset_index(drop=True, inplace=True)
         self._frame["objID"] = self._frame["objID"].astype("string")
         for column in self.exploration_columns:
-            self._frame[column] = pd.to_numeric(self._frame[column], errors="coerce")
+            values = pd.to_numeric(self._frame[column], errors="coerce")
+            self._frame[column] = values.mask(values == -9999)
 
         self.bin_edges = self._build_edges(bin_edges)
         self._bin_codes = pd.DataFrame(index=self._frame.index)

@@ -6,6 +6,30 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 
 
+@pytest.mark.parametrize("folder", [
+    "grpo/phase-one", "reward-ablations/atena-style", "reward-ablations/curiosity",
+    "supervision/pair-gate", "supervision/refresh-collect",
+])
+def test_galaxy_missing_values(tmp_path, folder):
+    import runpy
+    root = Path(__file__).resolve().parents[1]
+    loader = runpy.run_path(str(root / folder / "galaxy_store.py"))["GalaxyStore"]
+    csv = tmp_path / "galaxies.csv"
+    csv.write_text("objID,u,g,r,i,z,petroRad_r,redshift\n" + "".join(
+        f"{i},{i},{i},{r},{i},{i},{i},{i}\n" for i, r in enumerate([-9999, 10, 20, 30, 40])
+    ))
+    store = loader.from_csv(csv, n_bins=2)
+    assert store.bin_edges["r"][1] == 25
+    assert [group.row_count for group in store.facet(store.root(), "r")] == [2, 2]
+    assert sum(group.row_count for group in store.facet(store.root(), "g")) == 5
+    if folder == "supervision/pair-gate":
+        archived = root / "grpo/phase-two/frozen/galaxy_store.py"
+        original = runpy.run_path(str(archived))["GalaxyStore"].from_csv(csv, n_bins=2)
+        replay = loader.from_csv(csv, n_bins=2, replay_v1=True)
+        assert replay.bin_edges == original.bin_edges
+        assert replay.bin_edges["r"][1] == 20
+
+
 def test_group_relative_process_returns():
     assert Path(__file__).with_name("grpo.py").exists(), "missing GRPO objective"
     from grpo import advantages

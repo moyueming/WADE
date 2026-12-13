@@ -102,7 +102,7 @@ def main():
     elif (OUT/"progress.json").exists():
         raise ValueError("missing GRPO checkpoint")
     elif phase_two:
-        state = first_restore(OUT,actor,empty,opt,rng,torch.npu)
+        state = first_restore(OUT,actor,empty,opt,rng,torch.npu,protocol)
         save(ck,sig,actor,empty,opt,rng,torch.npu,state)
         write_json(OUT/"progress.json",state)
         print("PHASE2_RESTORED groups=16 updates=320",flush=True)

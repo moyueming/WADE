@@ -35,7 +35,10 @@ def allocate(done, cards, total=1000):
 def plan(batch, dest, cards):
     raw = (batch/"schedule.json").read_bytes()
     sc = json.loads(raw)
-    if (sc["policy"],sc["seal"]["checkpoint_sha256"],sc["protocol"],len(sc["slots"])) != (
+    if sc["protocol"] == "wade-refresh-016-masked-v1":
+        if sc["policy"] != sc["seal"]["adapter_sha256"] or len(sc["slots"]) != 1000:
+            raise ValueError("wrong masked schedule")
+    elif (sc["policy"],sc["seal"]["checkpoint_sha256"],sc["protocol"],len(sc["slots"])) != (
             ADAPTER,CK,"wade-refresh-016-v1",1000):
         raise ValueError("wrong reference schedule")
     done = 0

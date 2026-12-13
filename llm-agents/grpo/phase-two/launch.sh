@@ -10,7 +10,13 @@ anchor=wade-9b-phase1-1000-npu5-v1
 img=$(docker inspect -f '{{.Image}}' "$anchor")
 pilot=$(docker inspect -f '{{range .Mounts}}{{if eq .Destination "/pilot"}}{{.Source}}{{end}}{{end}}' "$anchor")
 [[ -d "$pilot/src" && -s "$phase/refresh-required.json" ]]
-common=(--pull=never --network none -v "$PWD:/delivery:ro" -v "$PWD/frozen:/job:ro"
+store=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["files"]["/job/galaxy_store.py"])' "$phase/setup.json")
+case "$store" in
+  "$(sha256sum frozen/galaxy_store.py | cut -d' ' -f1)") job="$PWD/frozen" ;;
+  "$(sha256sum ../phase-one/galaxy_store.py | cut -d' ' -f1)") job="$(realpath ../phase-one)" ;;
+  *) echo 'Unknown phase-one Galaxy loader' >&2; exit 1 ;;
+esac
+common=(--pull=never --network none -v "$PWD:/delivery:ro" -v "$job:/job:ro"
   -v "$pilot:/pilot:ro" -v "$t/env-tf530-v1:/trainenv:ro" -v "$phase:/phase:ro"
   -e GRPO_IMAGE="$img" -e PYTHONDONTWRITEBYTECODE=1 -e OMP_NUM_THREADS=2 -e HF_HUB_OFFLINE=1)
 case "${1:-}" in
@@ -18,6 +24,10 @@ case "${1:-}" in
     name=wade-refresh-016-session-fit-v1
     out=$fit
     archive="$t/refresh-016-parallel-v1/refresh-016-1000-v1.tar"
+    if [[ "$job" != "$PWD/frozen" ]]; then
+      archive="$t/published-feedback/refresh-016-1000-v1.tar"
+      python3 midpoint.py --assemble-only --archive "$archive"
+    fi
     [[ -s "$archive" ]]
     args=(--cpus=2 -v "$archive:/inputs/pairs.tar:ro" -e TORCH_DEVICE_BACKEND_AUTOLOAD=0)
     ;;

@@ -70,8 +70,9 @@ def main():
             raise ValueError("wrong rehearsal or Galaxy snapshot")
         inputs.append((i, rec))
     out = Path("/result")
-    store = GalaxyStore.from_csv(csv, n_bins=cfg["n_bins"])
-    reports = check(store, cfg, inputs)
+    reference = GalaxyStore.from_csv(csv, n_bins=cfg["n_bins"], replay_v1=True)
+    reports = check(reference, cfg, inputs)
+    del reference
     (out/"reference-gate.json").write_text(json.dumps(reports))
     print("REFERENCE_MODES_OK", flush=True)
     http = build_opener(ProxyHandler({}))
@@ -95,6 +96,7 @@ def main():
         print("LOCAL_DECISION", calls, "/35", flush=True)
         return ans["choices"][0]["message"]["content"], ans.get("usage")
 
+    store = GalaxyStore.from_csv(csv, n_bins=cfg["n_bins"])
     engine = Execution(store, "aewo", policy_version="frozen-9b")
     store._wade_execution = engine
     start = monotonic()
@@ -116,6 +118,7 @@ def main():
     with gzip.open(out/"pair.partial.gz", "wt", encoding="utf8") as f:
         json.dump(row, f, allow_nan=False)
     (out/"pair.partial.gz").rename(dest)
+    (out/"initial-pair.sha256").write_text(file_hash(dest))
     print("PAIR_EXPORT_OK" if row["divergent_evidence"] else "NO_DIVERGENCE_DO_NOT_JUDGE",
           "sha256="+file_hash(dest), "expert_calls=0", flush=True)
 
