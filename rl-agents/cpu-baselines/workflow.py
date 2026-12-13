@@ -13,7 +13,7 @@ from kreda.rl.policy import train_policy, validate_checkpoint
 from kreda.rl.release_feedback import accepted_labels, check_materials, read_json, verify_fit
 from kreda.rl.release_protocol import (
     COLLECTION_GROUPS, COMPUTE_THREADS, FEEDBACK_ROUNDS, HORIZON,
-    PREFIX_STEPS, TRAINING_SEEDS, bind_collection, collection_seed, training_window,
+    TRAINING_SEEDS, bind_collection, collection_seed, training_window,
 )
 from kreda.rl.schema import Trace
 from train import load_policy, validity_source
@@ -55,20 +55,25 @@ def prepare(method, round_name, root, parents, config):
     if cfg.horizon != HORIZON:
         raise ValueError('unexpected collection horizon')
     binding = bind_collection(method, round_name, parents)
+    depths = binding['prefix_lengths']
+    anchors, remainder = divmod(COLLECTION_GROUPS, len(depths))
+    if remainder:
+        raise ValueError('pair budget must divide evenly across prefix lengths')
     all_traces, all_pairs = {}, {}
     for seed in TRAINING_SEEDS:
         checkpoint = parents[seed]
         validate_parent(method, round_name, checkpoint, seed, cfg, store, dataset_id)
         shard = root / f'rollouts-{seed}'
-        source = binding['checkpoints'][str(seed)]
+        source = dict(checkpoint=binding['checkpoints'][str(seed)], round=round_name, seed=seed,
+                      prefix_lengths=depths, dataset_id=dataset_id)
         if not shard.exists():
             policy = load_policy(checkpoint)
             if method == 'ppo' and policy.num_timesteps != training_window(round_name)[0]:
                 raise ValueError('invalid PPO stage length in checkpoint')
             raw = []
             traces, pairs = collect_pairs(
-                store, dataset_id=dataset_id, context=cfg.context, groups=COLLECTION_GROUPS,
-                prefix_lengths=[PREFIX_STEPS], horizon=cfg.horizon, max_candidates=cfg.max_candidates,
+                store, dataset_id=dataset_id, context=cfg.context, groups=anchors,
+                prefix_lengths=depths, horizon=cfg.horizon, max_candidates=cfg.max_candidates,
                 seed_base=collection_seed(round_name, seed), policy=policy,
                 policy_source=f'{method}-seed-{seed}-{round_name}', raw_traces=raw,
             )
@@ -77,10 +82,10 @@ def prepare(method, round_name, root, parents, config):
                 write_jsonl(dest / 'raw.jsonl', raw)
                 write_jsonl(dest / 'traces.jsonl', traces)
                 write_jsonl(dest / 'pairs.jsonl', pairs)
-                write_json(dest / 'source.json', {'checkpoint': source, 'round': round_name, 'seed': seed})
+                write_json(dest / 'source.json', source)
             staged_shard.rename(shard)
         verify_publication(shard)
-        if read_json(shard / 'source.json') != {'checkpoint': source, 'round': round_name, 'seed': seed}:
+        if read_json(shard / 'source.json') != source:
             raise ValueError('rollout shard source changed')
         if len(read_jsonl(shard / 'raw.jsonl')) != 2 * COLLECTION_GROUPS:
             raise ValueError('rollout shard does not have the full raw budget')

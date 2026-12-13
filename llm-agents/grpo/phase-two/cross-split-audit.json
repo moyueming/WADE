@@ -1,0 +1,244 @@
+{
+  "status": "rejected_by_existing_fit_validator",
+  "reason": "executed history crosses split",
+  "counts": {
+    "train/validation:all": {
+      "histories": 1,
+      "pairs_by_split": {
+        "train": 1,
+        "validation": 1
+      }
+    },
+    "train/validation:accepted": {
+      "histories": 1,
+      "pairs_by_split": {
+        "train": 1,
+        "validation": 1
+      }
+    },
+    "train/test:all": {
+      "histories": 3,
+      "pairs_by_split": {
+        "train": 4,
+        "test": 3
+      }
+    },
+    "train/test:accepted": {
+      "histories": 3,
+      "pairs_by_split": {
+        "train": 3,
+        "test": 3
+      }
+    },
+    "validation/test:all": {
+      "histories": 1,
+      "pairs_by_split": {
+        "test": 1,
+        "validation": 1
+      }
+    },
+    "validation/test:accepted": {
+      "histories": 1,
+      "pairs_by_split": {
+        "test": 1,
+        "validation": 1
+      }
+    }
+  },
+  "prefix_only": true,
+  "total_histories": 5,
+  "quarantine_preview": {
+    "counts": {
+      "train": 4,
+      "validation": 1
+    },
+    "slots": [
+      154,
+      290,
+      542,
+      730,
+      868
+    ]
+  },
+  "collisions": [
+    {
+      "history_sha256": "579e60b0f1c9a1d467f5a702a3cd8c9cf86d6b8dfc027e5230f0538afb8986d7",
+      "records": [
+        {
+          "split": "train",
+          "slot": 154,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "train",
+          "slot": 154,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "validation",
+          "slot": 806,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "validation",
+          "slot": 806,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "history_sha256": "30ada46f9b66191eebed7d617913602a23350e1ec988060194c068d5fed67ddc",
+      "records": [
+        {
+          "split": "train",
+          "slot": 290,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "train",
+          "slot": 290,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 923,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 923,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "history_sha256": "0aa243aae121514e581d68dc35aed7d23cdb073390624da0ebfb71378b802d70",
+      "records": [
+        {
+          "split": "train",
+          "slot": 392,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": false
+        },
+        {
+          "split": "train",
+          "slot": 392,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": false
+        },
+        {
+          "split": "train",
+          "slot": 730,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "train",
+          "slot": 730,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 919,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 919,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "history_sha256": "33393ae5b917222c1f3fe8aa7850dc671dc98c16daab92d50998456729e18c87",
+      "records": [
+        {
+          "split": "train",
+          "slot": 542,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "train",
+          "slot": 542,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 877,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 877,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "history_sha256": "59afe57c45e101454ff54a2ab1cd21d78ecadaa8349c038818c471a33d46125e",
+      "records": [
+        {
+          "split": "validation",
+          "slot": 868,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "validation",
+          "slot": 868,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 971,
+          "branch": 0,
+          "kind": "prefix",
+          "accepted": true
+        },
+        {
+          "split": "test",
+          "slot": 971,
+          "branch": 1,
+          "kind": "prefix",
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}

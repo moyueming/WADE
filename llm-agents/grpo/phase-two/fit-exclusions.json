@@ -1,0 +1,7 @@
+{
+  "scope": "scorer-fit-input-only",
+  "train": [154, 290, 542, 730],
+  "validation": [868],
+  "test": [],
+  "audit_sha256": "07b2e54e7e5eba772d5f1bf056354465a4e1b18180df9d723c00ba02b52089f1"
+}

@@ -1,12 +1,49 @@
+import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
+import tarfile
+from tempfile import TemporaryDirectory
 
-import torch
+
+HERE = Path(__file__).resolve().parent
+ARCHIVE = HERE.parents[2] / "weights/WADE-LLM-EDA-GRPO-LoRA-weights-only.tar.gz"
+BASE_REVISION = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+ARCHIVE_SHA = "54630714ee3329a349d73d2c33936bd2d85fc931a5131c95608ac5b0e28b7123"
+ADAPTER_SHA = "9c7db2a0908662b2d32beb407a56fce496ec9593c8e97b259eec79f391dfbb1e"
+CONFIG_SHA = "c65394bd7295358e35c26831dabfc1ccd1b9ce4b8692fd09d4de9f4a76f63e9d"
+
+
+def unpack_release(archive, dest):
+    raw = archive.read_bytes()
+    checksum = archive.with_name(archive.name + ".sha256").read_text().split()
+    if checksum != [ARCHIVE_SHA, archive.name] or hashlib.sha256(raw).hexdigest() != ARCHIVE_SHA:
+        raise ValueError("WADE archive checksum mismatch")
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tar:
+        for name, expected in (("adapter_config.json", CONFIG_SHA),
+                               ("adapter_model.safetensors", ADAPTER_SHA)):
+            data = tar.extractfile("adapter/" + name).read()
+            if hashlib.sha256(data).hexdigest() != expected:
+                raise ValueError(f"WADE adapter mismatch: {name}")
+            (dest / name).write_bytes(data)
+    print(f"WADE_ADAPTER_OK archive={ARCHIVE_SHA} adapter={ADAPTER_SHA}", flush=True)
+
+
+def check_base(base):
+    if (base / "model.safetensors").exists() or (base / "adapter_config.json").exists():
+        raise ValueError("expected the unmodified sharded Qwen3.5-9B base model")
+    for line in (HERE / "base.sha256").read_text().splitlines():
+        expected, name = line.split()
+        with (base / name).open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != expected:
+                raise ValueError(f"wrong Qwen3.5-9B revision: {name}")
 
 
 def compare(a, b):
+    import torch
+
     a, b = a.float(), b.float()
     if a.shape != b.shape or not (torch.isfinite(a).all() and torch.isfinite(b).all()):
         raise ValueError("invalid logits")
@@ -17,21 +54,15 @@ def compare(a, b):
     return stats
 
 
-def main():
-    import ctypes
-    ctypes.CDLL("libascend_hal.so")
+def merge(base, adapter, out):
+    import torch
     from peft import PeftModel, get_peft_model_state_dict
     from safetensors.torch import load_file
     from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
     torch.set_default_device("cpu")
     print("CPU_MERGE_IMPORT_OK", flush=True)
 
-    base, out = Path("/model"), Path("/merged")
-    if any(out.iterdir()):
-        raise ValueError("expected fresh empty output")
-    sha = hashlib.sha256(Path("/adapter/adapter_model.safetensors").read_bytes()).hexdigest()
-    if sha != "31a0c8fb646d1a95e1c55eec8aba9343687901eea115e982525598013642105d":
-        raise ValueError("wrong final adapter")
+    out.mkdir(parents=True, exist_ok=False)
     kwargs = dict(local_files_only=True, dtype=torch.bfloat16, attn_implementation="eager")
     net = Qwen3_5ForConditionalGeneration.from_pretrained(base, **kwargs)
     tok = AutoTokenizer.from_pretrained(base, local_files_only=True)
@@ -39,8 +70,8 @@ def main():
     def logits(model):
         with torch.inference_mode():
             return model.eval()(input_ids=ids,use_cache=False).logits[:, -1].float().clone()
-    net = PeftModel.from_pretrained(net, "/adapter", is_trainable=False)
-    disk = load_file("/adapter/adapter_model.safetensors")
+    net = PeftModel.from_pretrained(net, str(adapter), is_trainable=False, local_files_only=True)
+    disk = load_file(str(adapter / "adapter_model.safetensors"))
     live = get_peft_model_state_dict(net, save_embedding_layers=False)
     if len(disk) != 32 or disk.keys()!=live.keys() or not all(torch.equal(a,live[k]) for k,a in disk.items()):
         raise ValueError("adapter reload mismatch")
@@ -60,13 +91,31 @@ def main():
     gc.collect()
     reloaded = Qwen3_5ForConditionalGeneration.from_pretrained(out, **kwargs)
     after = logits(reloaded)
-    compare(ref, after)
+    reload_stats = compare(ref, after)
     if torch.equal(after, baseline):
         raise ValueError("reloaded probe indistinguishable from base")
-    receipt = dict(adapter=sha, tensors=len(disk), probe=stats, reload=compare(ref,after))
+    receipt = dict(method="WADE", arm="full", base_revision=BASE_REVISION,
+                   archive=ARCHIVE_SHA, adapter=ADAPTER_SHA, adapter_config=CONFIG_SHA,
+                   tensors=len(disk), probe=stats, reload=reload_stats)
     (out/"merge-receipt.json").write_text(json.dumps(receipt))
     print("MERGE_RELOAD_OK", receipt, flush=True)
 
 
-if __name__=="__main__":
+def main():
+    parser = argparse.ArgumentParser(description="Verify and merge the released WADE LoRA adapter")
+    parser.add_argument("--check-only", action="store_true", help="verify the release without loading the base model")
+    parser.add_argument("--base", type=Path)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    if not args.check_only and (not args.base or not args.out):
+        parser.error("merging requires --base and --out")
+    with TemporaryDirectory(prefix="wade-adapter-") as tmp:
+        adapter = Path(tmp)
+        unpack_release(ARCHIVE, adapter)
+        if not args.check_only:
+            check_base(args.base)
+            merge(args.base, adapter, args.out)
+
+
+if __name__ == "__main__":
     main()

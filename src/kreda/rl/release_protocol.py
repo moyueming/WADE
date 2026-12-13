@@ -36,6 +36,7 @@ def cpu_environment():
 
 COLLECTION_GROUPS = 100
 PREFIX_STEPS = 5
+PPO_PREFIX_LENGTHS = (5, 10)
 RAW_TRAJECTORIES = 2 * len(TRAINING_SEEDS) * COLLECTION_GROUPS
 TRAINING_EXPERT = 'gpt-6.2-sol'
 TRAINING_EFFORT = 'medium'
@@ -64,6 +65,7 @@ def bind_collection(method, round_name, parents):
         'round': round_name,
         'source_interactions': training_window(round_name)[0],
         'raw_trajectories': RAW_TRAJECTORIES,
+        'prefix_lengths': list(PPO_PREFIX_LENGTHS) if method == 'ppo' else [PREFIX_STEPS],
         'checkpoints': {str(seed): file_hash(parents[seed]) for seed in TRAINING_SEEDS},
     }
 

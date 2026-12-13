@@ -1,0 +1,50 @@
+{
+  "accepted_by_split": {
+    "test": 120,
+    "train": 694,
+    "validation": 119
+  },
+  "archive_sha256": "09d32aaa675f376d03722cae31109d427967126e0b31c35edae9f035bcd6c1d5",
+  "external_calls": 0,
+  "files": {
+    "complete.json": "f2a54119bc05602ee466889749061e58b9964a5d0edfe11dca1a3d1c28d7238a",
+    "cross-split-audit.json": "07b2e54e7e5eba772d5f1bf056354465a4e1b18180df9d723c00ba02b52089f1",
+    "refresh-labels-016-1000-v1.json": "5e545ea8b9811e46d059e3b24191acc09d48df5fe3b26628d99f7d4d03f2aca9",
+    "schedule.json": "46e2ad702d2f6831a10898ef2ae23dda47a029aa2200cc2876c18b25c5d4890b"
+  },
+  "fit_gate": "executed history crosses split",
+  "judged_pairs": 1000,
+  "null_summary": {
+    "test": {
+      "accepted": 120,
+      "order_disagreement": 2,
+      "tie": 3
+    },
+    "train": {
+      "accepted": 694,
+      "order_disagreement": 29,
+      "tie": 27
+    },
+    "validation": {
+      "accepted": 119,
+      "order_disagreement": 1,
+      "tie": 5
+    }
+  },
+  "requested_effort": "medium",
+  "requested_model": "gpt-6.2-sol",
+  "seal": {
+    "adapter_config_sha256": "c22a630bc0d90bde9dcce2141bfbc668a6a0c8e1f6fc3a034d36b995eb81c535",
+    "adapter_sha256": "68bcd2f721072216ae5261529919dc36e221d277770db920192a900ac917c130",
+    "checkpoint_sha256": "11ab5de524bf8e1ebcbd26597ec82f46a16ab7abbbfe16e4463f9469812c237c",
+    "groups": 16,
+    "initial_potential": "9fbf132549bd1f17cded6b1939958a240f3abb1d55cb8571b238933bcf737fa9",
+    "initial_reward": "97766d629da7a6687ea65ca8a3f7edcd7827aed219ff3d978e1c9c150b509118",
+    "protocol": "5cdeaaca73f0d523e405616944a4d9f8c15201356e7c78beaa4fbcf706be85fe",
+    "status": "awaiting_refresh",
+    "updates": 320
+  },
+  "status": "label_audit_passed_fit_gate_blocked",
+  "verified_effort": null,
+  "verified_model": null
+}

@@ -44,16 +44,51 @@ def validate(traces, pairs):
         need(same == (p["kind"] == "shared_prefix") and (prefix(a) == prefix(b)) == same, "prefix mismatch")
 
 
-def corpus(archive, labels, *, expanded=False):
-    lh, ah = EXPANDED_HASHES if expanded else (LABEL_HASH, ARCHIVE_HASH)
-    need(file_hash(labels) == lh and file_hash(archive) == ah, "handoff hash mismatch")
+def check_collection(tar, doc):
+    from initial_batch import schedule
+
+    slots = schedule()
+    raw = tar.extractfile("schedule.json").read()
+    meta = json.loads(raw)
+    done = json.load(tar.extractfile("complete.json"))
+    need(meta["slots"] == slots and done["schedule"] == hashlib.sha256(raw).hexdigest()
+         and done["hashes"]["0"] == meta["canary"], "collection schedule mismatch")
+    need(len(doc["pairs"]) == len(slots) == len(done["hashes"])
+         and len({lab["pair"] for lab in doc["pairs"]}) == len(slots), "incomplete or duplicate labels")
+    accepted = Counter()
+    for slot, lab in zip(slots, doc["pairs"]):
+        i = slot["slot"]
+        raw = tar.extractfile(f"pair-{i:03d}.json.gz").read()
+        need(lab["slot"] == slot and lab["accepted_side"] in (None, "a", "b")
+             and hashlib.sha256(raw).hexdigest() == done["hashes"][str(i)] == lab["sha256"],
+             f"label/collection mismatch at slot {i}")
+        if lab["accepted_side"] is not None:
+            accepted[slot["split"]] += 1
+    need(all(accepted[k] == doc["accepted_by_split"][k] for k in ("train", "validation", "test"))
+         and accepted["train"] and accepted["validation"], "invalid acceptance counts")
+    return {k: accepted[k] for k in ("train", "validation")}
+
+
+def corpus(archive, labels, *, expanded=False, collected=False):
+    ah = file_hash(archive)
+    if not collected:
+        expected = EXPANDED_HASHES if expanded else (LABEL_HASH, ARCHIVE_HASH)
+        need((file_hash(labels), ah) == expected, "handoff hash mismatch")
     doc = json.loads(labels.read_bytes())
-    gate = (len(doc["pairs"]) == 1000 and doc["accepted_by_split"] == {"train":607,"validation":100,"test":98}
-            if expanded else doc["fit_floor_passed"] is True)
-    need(doc["archive_sha256"] == ah and gate
+    need(doc["archive_sha256"] == ah
          and doc["model"] == "gpt-6.2-sol" and doc["effort"] == "medium", "supervision mismatch")
     traces, pairs, targets = [], [], []
     with tarfile.open(archive) as tar:
+        if collected:
+            counts = check_collection(tar, doc)
+        elif expanded:
+            need(len(doc["pairs"]) == 1000 and doc["accepted_by_split"] == {"train":607,"validation":100,"test":98},
+                 "historical supervision mismatch")
+            counts = {"train":607,"validation":100}
+        else:
+            need(doc["fit_floor_passed"] is True, "pilot supervision mismatch")
+            counts = {"train":62,"validation":11}
+        edges = json.loads(gzip.decompress(tar.extractfile("pair-000.json.gz").read()))["histogram_edges"]
         for lab in doc["pairs"]:
             s = lab["slot"]
             i, side = s["slot"], lab["accepted_side"]
@@ -63,7 +98,6 @@ def corpus(archive, labels, *, expanded=False):
             need(hashlib.sha256(raw).hexdigest() == lab["sha256"] and side in ("a","b"), "input binding mismatch")
             row = json.loads(gzip.decompress(raw))
             if i == 0:
-                edges = row["histogram_edges"]
                 records = {100:row}
             else:
                 need(row["selection"] == s, "branch schedule mismatch")
@@ -93,24 +127,25 @@ def corpus(archive, labels, *, expanded=False):
             pairs.append(dict(pair_id=lab["pair"], a=ids[0], b=ids[1], split=s["split"],
                               kind="shared_prefix" if len(records)==1 else "cross_prefix"))
             targets.append(dict(pair_id=lab["pair"], target=float(side=="a")))
-    counts = {"train":607,"validation":100} if expanded else {"train":62,"validation":11}
     need(Counter(p["split"] for p in pairs)==counts, "unexpected fit counts")
     validate(traces, pairs)
     return traces,pairs,targets
 
 
-def main():
+def main(argv=None):
     from feedback import provenance
     p = argparse.ArgumentParser()
     for arg in ("archive","labels","out"):
         p.add_argument(arg, type=Path)
     p.add_argument("--smoke", action="store_true")
-    p.add_argument("--expanded", action="store_true")
-    a = p.parse_args()
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--expanded", action="store_true", help="verify the historical 1,000-pair handoff")
+    mode.add_argument("--collected", action="store_true", help="verify a new collection and its own labels")
+    a = p.parse_args(argv)
     start = monotonic()
-    traces,pairs,targets = corpus(a.archive, a.labels, expanded=a.expanded)
+    traces,pairs,targets = corpus(a.archive, a.labels, expanded=a.expanded, collected=a.collected)
     counts = Counter(p["split"] for p in pairs)
-    lh, ah = EXPANDED_HASHES if a.expanded else (LABEL_HASH, ARCHIVE_HASH)
+    lh, ah = file_hash(a.labels), file_hash(a.archive)
     print(f"FIT_INPUT_OK train={counts['train']} validation={counts['validation']} test_used=0", flush=True)
     output = a.out/("smoke-only" if a.smoke else "initial-feedback")
     output.mkdir(exist_ok=False, parents=True)

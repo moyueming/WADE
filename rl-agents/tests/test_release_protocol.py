@@ -101,7 +101,10 @@ def test_feedback_cannot_bind_the_other_round_or_a_different_policy(tmp_path):
         parent.write_bytes(bytes([seed]))
         parents[seed] = parent
     binding = bind_collection('ppo', 'initial', parents)
+    assert binding['prefix_lengths'] == [5, 10]
     verify_collection(binding, 'ppo', 'initial', parents)
+    with pytest.raises(ValueError):
+        verify_collection(dict(binding, prefix_lengths=[5]), 'ppo', 'initial', parents)
     with pytest.raises(ValueError):
         verify_collection(binding, 'ppo', 'refresh', parents)
     with pytest.raises(ValueError):
@@ -109,6 +112,23 @@ def test_feedback_cannot_bind_the_other_round_or_a_different_policy(tmp_path):
     parents[1].write_bytes(b'changed')
     with pytest.raises(ValueError):
         verify_collection(binding, 'ppo', 'initial', parents)
+
+
+def test_ppo_pairs_use_both_fork_depths_within_the_original_budget(store):
+    from kreda.rl.collection import collect_pairs
+    from kreda.rl.io import digest
+    from kreda.rl.release_protocol import COLLECTION_GROUPS, PPO_PREFIX_LENGTHS
+
+    raw = []
+    traces, pairs = collect_pairs(store, dataset_id='tiny', context='Compare Galaxy populations',
+                                  groups=1, prefix_lengths=PPO_PREFIX_LENGTHS, raw_traces=raw)
+    assert len(raw) * (COLLECTION_GROUPS // len(PPO_PREFIX_LENGTHS)) * len(TRAINING_SEEDS) == 1000
+    assert [p['prefix_length'] for p in pairs] == [5, 10]
+    index = {t.trace_id: t for t in traces}
+    for p in pairs:
+        a, b, d = index[p['a']], index[p['b']], p['prefix_length']
+        assert a.steps[:d] == b.steps[:d] and a.steps[d].action != b.steps[d].action
+        assert p['pair_id'] == digest({k: p[k] for k in ('a', 'b', 'prefix_length')})
 
 
 def test_release_collection_retains_raw_rollouts_when_pairs_are_duplicates(store):

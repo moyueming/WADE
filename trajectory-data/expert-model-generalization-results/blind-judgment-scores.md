@@ -1,7 +1,5 @@
 # Blind judgment scores
 
-> Scores are calculated from the companion trajectories using the five criteria below.
-
 For Relevance and Evidence, we count a comparison only if each of the two populations has at least 30 valid observations for the outcome attribute.
 
 1. Relevance: at least three distinct supported comparisons grouped by redshift, angular size (`petroRad_r`), or brightness (`r`).
